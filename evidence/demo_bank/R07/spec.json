@@ -1,0 +1,21 @@
+{
+  "columns": [
+    "opening_date"
+  ],
+  "description": "Account opening dates must fall between January 1, 2000 and today.",
+  "dimension": "range",
+  "filter": [],
+  "owner": "Account Data Team",
+  "parameters": {
+    "max": "2026-10-24",
+    "min": "2000-01-01"
+  },
+  "profile_refs": [
+    "accounts.opening_date.min",
+    "accounts.opening_date.max"
+  ],
+  "rule_id": "R07",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "accounts"
+}

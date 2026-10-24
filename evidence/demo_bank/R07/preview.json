@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1500,
+  "examples": [
+    {
+      "account_id": "AC10000075",
+      "opening_date": "2026-11-15"
+    },
+    {
+      "account_id": "AC10000467",
+      "opening_date": "1999-07-19"
+    },
+    {
+      "account_id": "AC10000093",
+      "opening_date": "2027-01-10"
+    },
+    {
+      "account_id": "AC10000159",
+      "opening_date": "2028-05-05"
+    },
+    {
+      "account_id": "AC10000277",
+      "opening_date": "2026-10-30"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 8,
+  "masking_mode": "none",
+  "rule_id": "R07"
+}
