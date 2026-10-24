@@ -1,6 +1,9 @@
-# Model names pinned here; API key comes from GOOGLE_GEMINI_KEY in .env.
-provider: google_genai
-drafter_model: gemini-3.5-flash
-grader_model: gemini-3.5-flash
-router_model: gemini-3.1-flash-lite
+# Model names pinned here; API key comes from COHERE_API_KEY in .env.
+# Earlier Gemini setup (free-tier quota ran out mid-ablation; key GOOGLE_GEMINI_KEY):
+#   provider: google_genai, drafter/grader gemini-3.5-flash, router gemini-3.1-flash-lite
+provider: cohere
+drafter_model: command-a-03-2025
+grader_model: command-a-03-2025
+router_model: command-r7b-12-2024
+# command-a-plus-05-2026 rejects the tool_plan field langchain-cohere 0.6.0 sends back in deep-agent tool loops.
 max_tokens: 16000

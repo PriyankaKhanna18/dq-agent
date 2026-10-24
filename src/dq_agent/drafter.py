@@ -15,6 +15,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -123,6 +124,79 @@ def _user_prompt(rules: list[Rule], profile: Profile, memory: str | None, feedba
 STRUCTURED_METHOD = "json_schema"
 
 
+# Cohere's json_schema rejects any object without required keys, and langchain-cohere's tool
+# conversion drops nested schemas. So for Cohere, free dicts (Spec.parameters) travel as JSON
+# strings in a strict schema and are decoded back before Pydantic validation.
+def _cohere_schema(model: type[BaseModel]) -> dict:
+    root = model.model_json_schema()
+    defs = root.pop("$defs", {})
+
+    def walk(node):
+        if isinstance(node, list):
+            return [walk(n) for n in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            return walk(defs[node["$ref"].split("/")[-1]])
+        node = {k: walk(v) for k, v in node.items() if k not in ("default", "title")}
+        if node.get("type") == "object" and not node.get("properties"):
+            return {"type": "string", "description": (node.get("description", "") + " JSON-encoded object").strip()}
+        if node.get("type") == "object":
+            node["required"] = list(node["properties"])
+        return node
+
+    out = walk(root)
+    out["title"] = model.__name__
+    return out
+
+
+def _decode_json_strings(model: type[BaseModel], data):
+    """Undo _cohere_schema: decode string values where the Pydantic field expects a dict."""
+    import typing
+    if not isinstance(data, dict):
+        return data
+    for name, field in model.model_fields.items():
+        if name not in data:
+            continue
+        ann, val = field.annotation, data[name]
+        args = typing.get_args(ann)
+        if typing.get_origin(ann) is list and args and isinstance(args[0], type) and issubclass(args[0], BaseModel):
+            data[name] = [_decode_json_strings(args[0], v) for v in (val or [])]
+        elif isinstance(ann, type) and issubclass(ann, BaseModel):
+            data[name] = _decode_json_strings(ann, val)
+        elif (ann is dict or typing.get_origin(ann) is dict) and isinstance(val, str):
+            data[name] = json.loads(val) if val.strip() else {}
+    return data
+
+
+def structured(name: str, schema: type[BaseModel], models: dict):
+    """A runnable that returns an instance of `schema` from the named model."""
+    from langchain_core.runnables import RunnableLambda
+    llm = chat_model(name, models)
+    if models.get("provider") != "cohere":
+        return llm.with_structured_output(schema, method=STRUCTURED_METHOD)
+    bound = llm.bind(response_format={"type": "json_object", "schema": _cohere_schema(schema)})
+    return bound | RunnableLambda(lambda msg: parse_json_reply(schema, msg.text))
+
+
+def _loads_lenient(text: str):
+    """json.loads, repairing unescaped backslashes (models often write regex like \\d raw)."""
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        # Scan escape pairs left to right so a valid "\\" is never split.
+        return json.loads(re.sub(r"\\(.)", lambda m: m.group(0) if m.group(1) in '"\\/bfnrtu' else "\\\\" + m.group(1),
+                                 text, flags=re.S))
+
+
+def parse_json_reply(schema: type[BaseModel], text: str) -> BaseModel:
+    """Parse a Cohere JSON reply into `schema`."""
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("drafter reply contained no JSON object")
+    return schema.model_validate(_decode_json_strings(schema, _loads_lenient(m.group(0))))
+
+
 def chat_model(name: str, models: dict):
     provider = models.get("provider", "google_genai")
     kw: dict[str, Any] = {"model": name, "max_retries": 3}
@@ -137,6 +211,11 @@ def chat_model(name: str, models: dict):
         from langchain_anthropic import ChatAnthropic
 
         return ChatAnthropic(max_tokens=int(models.get("max_tokens", 16000)), **kw)
+    if provider == "cohere":
+        from langchain_cohere import ChatCohere
+
+        return ChatCohere(cohere_api_key=os.environ.get("COHERE_API_KEY"),
+                          max_tokens=int(models.get("max_tokens", 16000)), **kw)
     raise ValueError(f"unknown provider {provider!r} in config/models.yaml")
 
 
@@ -152,7 +231,7 @@ def _today() -> str:
 
 
 def _plain_call(rules, profile, memory, feedback, previous, models, usage) -> DraftResult:
-    llm = chat_model(models["drafter_model"], models).with_structured_output(DraftResult, method=STRUCTURED_METHOD)
+    llm = structured(models["drafter_model"], DraftResult, models)
     msgs = [SystemMessage(SYSTEM.format(today=_today())),
             HumanMessage(_user_prompt(rules, profile, memory, feedback, previous))]
     return llm.invoke(msgs, config={"callbacks": [usage]})
@@ -186,12 +265,15 @@ def _deep_agent(models: dict, skills_root: Path):
     return create_deep_agent(
         model=model,
         tools=[],
-        system_prompt=SYSTEM.format(today=_today()) + "\n" + SKILLS_NOTE,
+        system_prompt=SYSTEM.format(today=_today()) + "\n" + SKILLS_NOTE + (
+            "\nFinish with one JSON object matching this schema and nothing else:\n"
+            + json.dumps(DraftResult.model_json_schema()) if models.get("provider") == "cohere" else ""),
         skills=["/"],
         backend=backend,
         middleware=[FilesystemMiddleware(backend=backend, tools=READ_ONLY_FS_TOOLS)],
         permissions=[FilesystemPermission(operations=["write"], paths=["/**"], mode="deny")],
-        response_format=DraftResult,
+        # Cohere: no provider or tool strategy keeps the nested schema; the agent answers in JSON text.
+        response_format=None if models.get("provider") == "cohere" else DraftResult,
     )
 
 
@@ -203,6 +285,8 @@ def _skills_call(rules, profile, memory, feedback, previous, models, usage, skil
         config={"callbacks": [usage], "recursion_limit": 60},
     )
     res = out.get("structured_response")
+    if res is None and models.get("provider") == "cohere":
+        res = parse_json_reply(DraftResult, out["messages"][-1].text)
     if res is None:
         raise RuntimeError("drafter deep agent returned no structured_response")
     return res if isinstance(res, DraftResult) else DraftResult.model_validate(res)
@@ -227,7 +311,7 @@ class Routing(BaseModel):
 
 def _route(rules: list[Rule], profile: Profile, models: dict, usage: Usage) -> dict[str, list[Rule]]:
     schema = {t.name: list(t.columns) for t in profile.tables.values()}
-    llm = chat_model(models.get("router_model", models["drafter_model"]), models).with_structured_output(Routing, method=STRUCTURED_METHOD)
+    llm = structured(models.get("router_model", models["drafter_model"]), Routing, models)
     out: Routing = llm.invoke([
         SystemMessage("Assign each data quality rule to the one table whose rows it checks. Use 'unfit' only when the "
                       "rule needs columns from two tables. Return every rule_id exactly once."),
@@ -301,7 +385,7 @@ def grade(rules: list[Rule], draft: DraftResult, models: dict, usage: Usage) -> 
         return []
     text = {r.rule_id: r.text for r in rules}
     payload = [{"rule": text.get(s.rule_id, ""), "spec": s.model_dump(mode="json")} for s in draft.specs]
-    llm = chat_model(models["grader_model"], models).with_structured_output(Grades, method=STRUCTURED_METHOD)
+    llm = structured(models["grader_model"], Grades, models)
     out: Grades = llm.invoke([SystemMessage(RUBRIC), HumanMessage(json.dumps(payload, ensure_ascii=False))],
                              config={"callbacks": [usage]})
     return out.grades
