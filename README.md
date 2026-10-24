@@ -15,7 +15,7 @@ cp .env.example .env    # then fill in GOOGLE_GEMINI_KEY; BigQuery uses ADC (gcl
 
 ```bash
 .venv/bin/python -m pytest -q                       # offline tests + BigQuery tests when credentials are set
-.venv/bin/streamlit run src/dq_agent/review_app.py  # draft, preview, approve, execute, scorecard
+.venv/bin/streamlit run src/dq_agent/app.py  # Home, Review rules, Data quality dashboard
 .venv/bin/python evals/run_ablation.py              # flag ablation -> evals/results/ablation.md (calls the LLM)
 ```
 
@@ -34,7 +34,10 @@ Edit, reject or an accepted suggestion at approval sends that rule back to `draf
 | `preview.py`, `executor.py` | counts + 5 examples via the guarded path; approved SQL on `EXECUTE_DATASET`, results to `dq_results` |
 | `evidence.py` | `evidence/<client>/<rule>/` committed to Git |
 | `orchestrator.py` | LangGraph graph, SQLite checkpointer for the approval pause |
-| `review_app.py` | Streamlit approval UI |
+| `app.py` | Streamlit entry point: Home, Review rules, Data quality dashboard |
+| `review_app.py` | Review rules page (approval UI) |
+| `ui/home.py`, `ui/dashboard.py` | Landing page and dashboard (scores from `dq_results`, details from `evidence/`) |
+| `dashboard_data.py` | Dashboard data: latest result per rule, status bands, group scores |
 
 ## Masking
 

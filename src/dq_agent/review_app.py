@@ -1,6 +1,6 @@
 """Streamlit review interface (BUILD_SPEC section 10).
 
-Run:  .venv/bin/streamlit run src/dq_agent/review_app.py
+Run:  .venv/bin/streamlit run src/dq_agent/app.py   (this is the "Review rules" page)
 
 For each pending rule: the English rule, the specification in plain English with its fields,
 the preview (counts, excluded rows, masked examples), and the suggested enhancements. The person
@@ -20,13 +20,7 @@ from dq_agent.evidence import now_iso
 from dq_agent.profiler import MASKING_DEFERRED_NOTE
 from dq_agent.schema import Severity
 from dq_agent.settings import FLAG_NAMES, Env, load_flags
-
-st.set_page_config(page_title="DQ rule review", layout="wide")
-
-
-@st.cache_resource
-def graph():
-    return orch.build_graph(checkpointer=orch.sqlite_checkpointer())
+from dq_agent.ui.common import graph
 
 
 def run_step(inp, cfg) -> None:
@@ -156,9 +150,11 @@ if payload:
             a.update(person=person.strip(), time=now_iso())
         with st.spinner("Applying decisions (redrafting, or executing approved rules)…"):
             run_step(Command(resume=answers), cfg)
+        st.cache_data.clear()  # approved rules change the dashboard
         st.rerun()
 elif values.get("status") == "done":
     st.success(values.get("report"))
+    st.page_link("ui/dashboard.py", label="Open the data quality dashboard", icon="📊")
     st.subheader("Scorecard by dimension")
     st.dataframe(pd.DataFrame(values["scores"]).T, use_container_width=True)
     st.subheader("Rule results")
