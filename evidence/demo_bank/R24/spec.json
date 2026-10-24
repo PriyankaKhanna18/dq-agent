@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "full_name_en"
+  ],
+  "description": "English names must be written in Latin script.",
+  "dimension": "language",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "expected_script": "Latin"
+  },
+  "profile_refs": [
+    "customers.full_name_en.pattern_signatures"
+  ],
+  "rule_id": "R24",
+  "severity": "low",
+  "suggested_enhancements": [],
+  "table": "customers"
+}

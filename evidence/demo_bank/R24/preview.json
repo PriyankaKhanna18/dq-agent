@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000434",
+      "full_name_en": "أمينة الشامسي"
+    },
+    {
+      "customer_id": "C000691",
+      "full_name_en": "محمد النهيان"
+    },
+    {
+      "customer_id": "C000607",
+      "full_name_en": "علي حسين"
+    },
+    {
+      "customer_id": "C000220",
+      "full_name_en": "محمد الشامسي"
+    },
+    {
+      "customer_id": "C000587",
+      "full_name_en": "حسن المنصوري"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 5,
+  "masking_mode": "none",
+  "rule_id": "R24"
+}
