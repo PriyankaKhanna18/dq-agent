@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000655",
+      "email": "john.doe@"
+    },
+    {
+      "customer_id": "C000183",
+      "email": "user@.com"
+    },
+    {
+      "customer_id": "C000160",
+      "email": "@example.com"
+    },
+    {
+      "customer_id": "C000967",
+      "email": "no-at-sign.com"
+    },
+    {
+      "customer_id": "C000527",
+      "email": "user@@example.com"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 8,
+  "masking_mode": "none",
+  "rule_id": "R20"
+}

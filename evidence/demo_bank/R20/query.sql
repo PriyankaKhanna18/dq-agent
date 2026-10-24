@@ -1,0 +1,16 @@
+-- dq-agent check R20 | dimension=pattern | table=customers
+WITH source AS (
+  SELECT * FROM `customers`
+),
+filtered AS (
+  SELECT * FROM source
+),
+flagged AS (
+  SELECT filtered.*, (`email` IS NOT NULL AND NOT REGEXP_CONTAINS(`email`, @p_regex)) AS dq_failed
+  FROM filtered
+)
+SELECT
+  COUNT(*) AS evaluated,
+  COUNTIF(dq_failed) AS failing,
+  (SELECT COUNT(*) FROM source) - COUNT(*) AS excluded_by_filter
+FROM flagged

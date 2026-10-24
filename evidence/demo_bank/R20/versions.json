@@ -1,0 +1,32 @@
+{
+  "flags": {
+    "USE_MEMORY": false,
+    "USE_RUBRIC": false,
+    "USE_SKILLS": false,
+    "USE_SUBAGENTS": false
+  },
+  "masking_mode": "none",
+  "masking_note": "Masking designed but not exercised: MASKING_MODE=none on a dataset labelled synthetic=true. Acceptance test 'the LLM only ever sees masked data' was not run.",
+  "models": {
+    "drafter_model": "command-a-03-2025",
+    "grader_model": "command-a-03-2025",
+    "max_tokens": 16000,
+    "provider": "cohere",
+    "router_model": "command-r7b-12-2024",
+    "temperature": 0,
+    "timeout_seconds": 600
+  },
+  "packages": {
+    "Jinja2": "3.1.6",
+    "deepagents": "0.7.32",
+    "google-cloud-bigquery": "3.46.2",
+    "google-genai": "2.33.0",
+    "langchain": "1.4.7",
+    "langchain-core": "1.7.0",
+    "langchain-google-genai": "4.4.2",
+    "langgraph": "1.2.17",
+    "pydantic": "2.14.1",
+    "streamlit": "1.66.1"
+  },
+  "template_hash": "3168eef259f1f61d3f2d8fafb588bd1aa371c2e8c996c8a3e2923599c670f599"
+}

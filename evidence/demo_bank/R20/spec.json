@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "email"
+  ],
+  "description": "Customer email addresses must be in a valid format.",
+  "dimension": "pattern",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "named_pattern": "email"
+  },
+  "profile_refs": [
+    "customers.email.pattern_signatures"
+  ],
+  "rule_id": "R20",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
