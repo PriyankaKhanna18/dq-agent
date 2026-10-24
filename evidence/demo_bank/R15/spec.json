@@ -1,0 +1,27 @@
+{
+  "columns": [
+    "counterparty_country"
+  ],
+  "description": "Counterparty country, when provided, must be a valid country code from the country reference list.",
+  "dimension": "reference_data",
+  "filter": [
+    {
+      "column": "counterparty_country",
+      "op": "is_not_null",
+      "value": null
+    }
+  ],
+  "owner": "Transaction Data Team",
+  "parameters": {
+    "reference_column": "country_code",
+    "reference_table": "ref_countries"
+  },
+  "profile_refs": [
+    "transactions.counterparty_country.top_values",
+    "ref_countries.country_code.top_values"
+  ],
+  "rule_id": "R15",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "transactions"
+}

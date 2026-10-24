@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 3248,
+  "examples": [
+    {
+      "counterparty_country": "UAE",
+      "txn_id": "T100001907"
+    },
+    {
+      "counterparty_country": "99",
+      "txn_id": "T100001875"
+    },
+    {
+      "counterparty_country": "XX",
+      "txn_id": "T100002446"
+    },
+    {
+      "counterparty_country": "UNKNOWN",
+      "txn_id": "T100001607"
+    },
+    {
+      "counterparty_country": "ZZ",
+      "txn_id": "T100001932"
+    }
+  ],
+  "excluded_by_filter": 1758,
+  "failing": 8,
+  "masking_mode": "none",
+  "rule_id": "R15"
+}

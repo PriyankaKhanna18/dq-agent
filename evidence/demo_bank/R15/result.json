@@ -1,0 +1,9 @@
+{
+  "dimension": "reference_data",
+  "evaluated": 3248,
+  "excluded_by_filter": 1758,
+  "failing": 8,
+  "rule_id": "R15",
+  "score": 0.997537,
+  "table": "transactions"
+}
