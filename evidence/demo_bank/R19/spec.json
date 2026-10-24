@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "national_id"
+  ],
+  "description": "National ID must follow the format 784-YYYY-NNNNNNN-C.",
+  "dimension": "pattern",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "regex": "^784-\\d{4}-\\d{7}-\\d$"
+  },
+  "profile_refs": [
+    "customers.national_id.pattern_signatures"
+  ],
+  "rule_id": "R19",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}

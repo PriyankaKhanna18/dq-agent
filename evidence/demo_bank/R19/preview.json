@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000614",
+      "national_id": "784-90-1234567-1"
+    },
+    {
+      "customer_id": "C000407",
+      "national_id": "784-1990-1234567-12"
+    },
+    {
+      "customer_id": "C000913",
+      "national_id": "784-1990-1234567-"
+    },
+    {
+      "customer_id": "C000101",
+      "national_id": "784-1990-12345A7-1"
+    },
+    {
+      "customer_id": "C000679",
+      "national_id": "784-1990-123456-1"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 9,
+  "masking_mode": "none",
+  "rule_id": "R19"
+}
