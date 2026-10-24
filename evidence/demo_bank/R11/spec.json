@@ -1,0 +1,21 @@
+{
+  "columns": [
+    "txn_id"
+  ],
+  "description": "Transaction IDs must be unique.",
+  "dimension": "duplicate",
+  "filter": [],
+  "owner": "Transaction Data Team",
+  "parameters": {
+    "key_columns": [
+      "txn_id"
+    ]
+  },
+  "profile_refs": [
+    "transactions.txn_id.distinct_count"
+  ],
+  "rule_id": "R11",
+  "severity": "high",
+  "suggested_enhancements": [],
+  "table": "transactions"
+}

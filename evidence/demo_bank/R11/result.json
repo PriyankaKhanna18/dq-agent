@@ -1,0 +1,9 @@
+{
+  "dimension": "duplicate",
+  "evaluated": 5006,
+  "excluded_by_filter": 0,
+  "failing": 6,
+  "rule_id": "R11",
+  "score": 0.998801,
+  "table": "transactions"
+}
