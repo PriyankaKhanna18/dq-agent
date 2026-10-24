@@ -1,0 +1,35 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 856,
+  "examples": [
+    {
+      "customer_id": "C000105",
+      "phone": "00971501234567",
+      "residence_country": "AE"
+    },
+    {
+      "customer_id": "C000646",
+      "phone": "+97150123",
+      "residence_country": "AE"
+    },
+    {
+      "customer_id": "C000616",
+      "phone": "971501234567",
+      "residence_country": "AE"
+    },
+    {
+      "customer_id": "C000672",
+      "phone": "+971-50-123-4567",
+      "residence_country": "AE"
+    },
+    {
+      "customer_id": "C000934",
+      "phone": "+971abc123456",
+      "residence_country": "AE"
+    }
+  ],
+  "excluded_by_filter": 149,
+  "failing": 10,
+  "masking_mode": "none",
+  "rule_id": "R21"
+}

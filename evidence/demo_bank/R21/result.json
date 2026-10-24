@@ -1,0 +1,9 @@
+{
+  "dimension": "pattern",
+  "evaluated": 856,
+  "excluded_by_filter": 149,
+  "failing": 10,
+  "rule_id": "R21",
+  "score": 0.988318,
+  "table": "customers"
+}

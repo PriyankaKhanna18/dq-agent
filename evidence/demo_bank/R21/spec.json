@@ -1,0 +1,26 @@
+{
+  "columns": [
+    "phone"
+  ],
+  "description": "Phone numbers of customers resident in the UAE must be in the format +971 followed by nine digits.",
+  "dimension": "pattern",
+  "filter": [
+    {
+      "column": "residence_country",
+      "op": "=",
+      "value": "AE"
+    }
+  ],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "regex": "^\\+971\\d{9}$"
+  },
+  "profile_refs": [
+    "customers.phone.pattern_signatures",
+    "customers.residence_country.top_values"
+  ],
+  "rule_id": "R21",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
