@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000593",
+      "nationality_code": "UAE"
+    },
+    {
+      "customer_id": "C000247",
+      "nationality_code": "USA"
+    },
+    {
+      "customer_id": "C000443",
+      "nationality_code": "XX"
+    },
+    {
+      "customer_id": "C000096",
+      "nationality_code": "99"
+    },
+    {
+      "customer_id": "C000917",
+      "nationality_code": "ZZ"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 6,
+  "masking_mode": "none",
+  "rule_id": "R12"
+}

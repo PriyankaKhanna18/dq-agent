@@ -1,0 +1,21 @@
+{
+  "columns": [
+    "nationality_code"
+  ],
+  "description": "Customer nationality must be a valid country code from the country reference list.",
+  "dimension": "reference_data",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "reference_column": "country_code",
+    "reference_table": "ref_countries"
+  },
+  "profile_refs": [
+    "customers.nationality_code.top_values",
+    "ref_countries.country_code.top_values"
+  ],
+  "rule_id": "R12",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
