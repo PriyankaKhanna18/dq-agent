@@ -1,0 +1,25 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1500,
+  "examples": [
+    {
+      "account_id": "AC1234567"
+    },
+    {
+      "account_id": "AC1234567X"
+    },
+    {
+      "account_id": "A12345678"
+    },
+    {
+      "account_id": "AC-12345678"
+    },
+    {
+      "account_id": "AC123456789"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 7,
+  "masking_mode": "none",
+  "rule_id": "R22"
+}

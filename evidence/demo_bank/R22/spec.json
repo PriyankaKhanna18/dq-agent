@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "account_id"
+  ],
+  "description": "Account IDs must be the letters AC followed by eight digits.",
+  "dimension": "pattern",
+  "filter": [],
+  "owner": "Account Data Team",
+  "parameters": {
+    "regex": "^AC\\d{8}$"
+  },
+  "profile_refs": [
+    "accounts.account_id.pattern_signatures"
+  ],
+  "rule_id": "R22",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "accounts"
+}
