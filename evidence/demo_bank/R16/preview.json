@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000005",
+      "date_of_birth": "31/12/1985"
+    },
+    {
+      "customer_id": "C000796",
+      "date_of_birth": "1985-13-01"
+    },
+    {
+      "customer_id": "C000252",
+      "date_of_birth": "00/00/0000"
+    },
+    {
+      "customer_id": "C000960",
+      "date_of_birth": "1990-02-30"
+    },
+    {
+      "customer_id": "C000116",
+      "date_of_birth": "TBD"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 8,
+  "masking_mode": "none",
+  "rule_id": "R16"
+}

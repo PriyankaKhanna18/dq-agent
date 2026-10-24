@@ -1,0 +1,9 @@
+{
+  "dimension": "data_type",
+  "evaluated": 1005,
+  "excluded_by_filter": 0,
+  "failing": 8,
+  "rule_id": "R16",
+  "score": 0.99204,
+  "table": "customers"
+}

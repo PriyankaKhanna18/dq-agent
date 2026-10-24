@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "date_of_birth"
+  ],
+  "description": "Customer date of birth must be a valid date.",
+  "dimension": "data_type",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "expected_type": "DATE"
+  },
+  "profile_refs": [
+    "customers.date_of_birth.type"
+  ],
+  "rule_id": "R16",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
