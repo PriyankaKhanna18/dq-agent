@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "date_of_birth"
+  ],
+  "description": "Date of birth must be provided for every customer.",
+  "dimension": "no_data",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "treat_blank_as_null": false
+  },
+  "profile_refs": [
+    "customers.date_of_birth.null_count"
+  ],
+  "rule_id": "R02",
+  "severity": "high",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
