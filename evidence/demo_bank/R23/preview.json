@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000524",
+      "full_name_ar": "Reem Al Mansoori"
+    },
+    {
+      "customer_id": "C000176",
+      "full_name_ar": "Aisha Rahman"
+    },
+    {
+      "customer_id": "C000901",
+      "full_name_ar": "Mariam Al Nahyan"
+    },
+    {
+      "customer_id": "C000080",
+      "full_name_ar": "Noura Sharma"
+    },
+    {
+      "customer_id": "C000742",
+      "full_name_ar": "Rashid Al Suwaidi"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 6,
+  "masking_mode": "none",
+  "rule_id": "R23"
+}

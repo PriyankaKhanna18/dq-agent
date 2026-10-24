@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "full_name_ar"
+  ],
+  "description": "Arabic names must be written in Arabic script.",
+  "dimension": "language",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "expected_script": "Arabic"
+  },
+  "profile_refs": [
+    "customers.full_name_ar.pattern_signatures"
+  ],
+  "rule_id": "R23",
+  "severity": "low",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
