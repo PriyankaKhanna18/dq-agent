@@ -1,0 +1,9 @@
+{
+  "dimension": "reference_data",
+  "evaluated": 1500,
+  "excluded_by_filter": 0,
+  "failing": 6,
+  "rule_id": "R13",
+  "score": 0.996,
+  "table": "accounts"
+}

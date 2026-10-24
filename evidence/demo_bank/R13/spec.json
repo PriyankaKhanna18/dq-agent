@@ -1,0 +1,25 @@
+{
+  "columns": [
+    "currency"
+  ],
+  "description": "Account currency must be one of AED, USD, EUR, GBP or SAR.",
+  "dimension": "reference_data",
+  "filter": [],
+  "owner": "Account Data Team",
+  "parameters": {
+    "allowed_values": [
+      "AED",
+      "USD",
+      "EUR",
+      "GBP",
+      "SAR"
+    ]
+  },
+  "profile_refs": [
+    "accounts.currency.top_values"
+  ],
+  "rule_id": "R13",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "accounts"
+}
