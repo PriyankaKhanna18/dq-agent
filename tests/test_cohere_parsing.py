@@ -21,3 +21,14 @@ def test_parameters_string_with_raw_regex_backslash():
 def test_parameters_string_valid_json():
     res = parse_json_reply(DraftResult, _reply('{"min": "0", "max": "100"}'))
     assert res.specs[0].parameters == {"min": "0", "max": "100"}
+
+
+def test_garbled_reply_is_retried(monkeypatch):
+    # Cohere sometimes degenerates mid-reply; the call is retried instead of crashing the run.
+    from langchain_core.language_models.fake_chat_models import FakeListChatModel
+
+    from dq_agent import drafter
+    fake = FakeListChatModel(responses=['{"specs": [{"rule_id": "R11", "parameters": "{\\"min\\": 5 0 d o t', _reply("{}")])
+    monkeypatch.setattr(drafter, "chat_model", lambda name, models: fake)
+    res = drafter.structured("m", DraftResult, {"provider": "cohere"}).invoke("x")
+    assert res.specs[0].rule_id == "R11"

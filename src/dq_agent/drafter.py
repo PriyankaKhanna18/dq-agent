@@ -169,6 +169,9 @@ def _decode_json_strings(model: type[BaseModel], data):
     return data
 
 
+PARSE_ATTEMPTS = 3
+
+
 def structured(name: str, schema: type[BaseModel], models: dict):
     """A runnable that returns an instance of `schema` from the named model."""
     from langchain_core.runnables import RunnableLambda
@@ -176,7 +179,9 @@ def structured(name: str, schema: type[BaseModel], models: dict):
     if models.get("provider") != "cohere":
         return llm.with_structured_output(schema, method=STRUCTURED_METHOD)
     bound = llm.bind(response_format={"type": "json_object", "schema": _cohere_schema(schema)})
-    return bound | RunnableLambda(lambda msg: parse_json_reply(schema, msg.text))
+    # Cohere occasionally degenerates mid-reply into malformed JSON; ask again rather than fail the run.
+    return (bound | RunnableLambda(lambda msg: parse_json_reply(schema, msg.text))).with_retry(
+        retry_if_exception_type=(ValueError,), stop_after_attempt=PARSE_ATTEMPTS)
 
 
 def _loads_lenient(text: str):
@@ -280,14 +285,21 @@ def _deep_agent(models: dict, skills_root: Path):
 
 def _skills_call(rules, profile, memory, feedback, previous, models, usage, skills_root) -> DraftResult:
     agent = _deep_agent(models, skills_root)
-    out = agent.invoke(
-        {"messages": [{"role": "user", "content": _user_prompt(rules, profile, memory, feedback, previous)}],
-         "pinned_skills": ["spec-format"]},
-        config={"callbacks": [usage], "recursion_limit": 60},
-    )
-    res = out.get("structured_response")
-    if res is None and models.get("provider") == "cohere":
-        res = parse_json_reply(DraftResult, out["messages"][-1].text)
+    for attempt in range(PARSE_ATTEMPTS):
+        out = agent.invoke(
+            {"messages": [{"role": "user", "content": _user_prompt(rules, profile, memory, feedback, previous)}],
+             "pinned_skills": ["spec-format"]},
+            config={"callbacks": [usage], "recursion_limit": 60},
+        )
+        res = out.get("structured_response")
+        if res is not None or models.get("provider") != "cohere":
+            break
+        try:
+            res = parse_json_reply(DraftResult, out["messages"][-1].text)
+            break
+        except ValueError:
+            if attempt == PARSE_ATTEMPTS - 1:
+                raise
     if res is None:
         raise RuntimeError("drafter deep agent returned no structured_response")
     return res if isinstance(res, DraftResult) else DraftResult.model_validate(res)

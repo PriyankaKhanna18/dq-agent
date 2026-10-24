@@ -188,7 +188,8 @@ def build_graph(svc: Services | None = None, checkpointer=None):
                 spec.update(d["edits"])
                 new_specs[rid] = spec
                 redraft.append(rid)
-                msg = f"[{rid}] reviewer edited the spec: {d['edits']}. Keep these values exactly."
+                msg = f"[{rid}] reviewer edited the spec: {d['edits']}. Keep these values exactly." if d["edits"] \
+                    else f"[{rid}] reviewer asked for changes."
                 if accepted:
                     msg += " Reviewer accepted these suggestions; build them into the check: " + "; ".join(a["text"] for a in accepted)
                 if d.get("comment"):
