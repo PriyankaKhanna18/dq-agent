@@ -1,0 +1,9 @@
+{
+  "dimension": "duplicate",
+  "evaluated": 1005,
+  "excluded_by_filter": 0,
+  "failing": 5,
+  "rule_id": "R09",
+  "score": 0.995025,
+  "table": "customers"
+}

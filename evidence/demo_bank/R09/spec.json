@@ -1,0 +1,21 @@
+{
+  "columns": [
+    "customer_id"
+  ],
+  "description": "Customer IDs must be unique.",
+  "dimension": "duplicate",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "key_columns": [
+      "customer_id"
+    ]
+  },
+  "profile_refs": [
+    "customers.customer_id.distinct_count"
+  ],
+  "rule_id": "R09",
+  "severity": "critical",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
