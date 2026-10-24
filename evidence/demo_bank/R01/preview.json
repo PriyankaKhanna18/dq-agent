@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000998",
+      "full_name_en": null
+    },
+    {
+      "customer_id": "C000855",
+      "full_name_en": null
+    },
+    {
+      "customer_id": "C000360",
+      "full_name_en": null
+    },
+    {
+      "customer_id": "C000301",
+      "full_name_en": "   "
+    },
+    {
+      "customer_id": "C000373",
+      "full_name_en": "   "
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 10,
+  "masking_mode": "none",
+  "rule_id": "R01"
+}

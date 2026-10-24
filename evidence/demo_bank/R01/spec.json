@@ -1,0 +1,26 @@
+{
+  "columns": [
+    "full_name_en"
+  ],
+  "description": "Every customer must have an English full name recorded.",
+  "dimension": "no_data",
+  "filter": [],
+  "owner": "Data Quality Team",
+  "parameters": {
+    "treat_blank_as_null": true
+  },
+  "profile_refs": [
+    "customers.full_name_en.null_count",
+    "customers.full_name_en.blank_count"
+  ],
+  "rule_id": "R01",
+  "severity": "medium",
+  "suggested_enhancements": [
+    {
+      "kind": "add_filter",
+      "profile_ref": "customers.nationality_code.top_values",
+      "text": "Consider adding a filter to exclude customers with a specific nationality or residence country from this rule."
+    }
+  ],
+  "table": "customers"
+}
