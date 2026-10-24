@@ -2,8 +2,8 @@
   1. confirm dq_raw row counts (stop if they differ),
   2. label dq_raw with synthetic=true,
   3. create the dq_results dataset and its rule_results table.
-Needs a principal allowed to update dataset metadata and create datasets (the read-only agent
-service account cannot); run it once with that key in GOOGLE_APPLICATION_CREDENTIALS.
+Uses Application Default Credentials; the signed-in user must be allowed to update dataset
+metadata and create datasets.
 """
 import sys
 from pathlib import Path

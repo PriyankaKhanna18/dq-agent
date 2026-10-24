@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -118,12 +119,20 @@ def _user_prompt(rules: list[Rule], profile: Profile, memory: str | None, feedba
 # ---------- model construction ----------
 
 def chat_model(name: str, models: dict):
-    from langchain_anthropic import ChatAnthropic
-
-    kw: dict[str, Any] = {"model": name, "max_tokens": int(models.get("max_tokens", 16000)), "max_retries": 3}
+    provider = models.get("provider", "google_genai")
+    kw: dict[str, Any] = {"model": name, "max_retries": 3}
     if models.get("temperature") is not None:
         kw["temperature"] = models["temperature"]
-    return ChatAnthropic(**kw)
+    if provider == "google_genai":
+        from langchain_google_genai import ChatGoogleGenerativeAI
+
+        return ChatGoogleGenerativeAI(api_key=os.environ.get("GOOGLE_GEMINI_KEY"),
+                                      max_output_tokens=int(models.get("max_tokens", 16000)), **kw)
+    if provider == "anthropic":
+        from langchain_anthropic import ChatAnthropic
+
+        return ChatAnthropic(max_tokens=int(models.get("max_tokens", 16000)), **kw)
+    raise ValueError(f"unknown provider {provider!r} in config/models.yaml")
 
 
 def load_memory(client_id: str) -> str | None:

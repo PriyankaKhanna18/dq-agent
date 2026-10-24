@@ -10,3 +10,4 @@ runs/
 *.sqlite-*
 evals/results/raw/
 *.egg-info/
+.DS_Store

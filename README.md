@@ -7,7 +7,7 @@ Turns data quality rules written in English into approved, executable, scored an
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.lock && .venv/bin/pip install -e .
-cp .env.example .env    # then fill in GOOGLE_APPLICATION_CREDENTIALS and ANTHROPIC_API_KEY
+cp .env.example .env    # then fill in GOOGLE_GEMINI_KEY; BigQuery uses ADC (gcloud auth application-default login)
 .venv/bin/python scripts/setup_bigquery.py   # once: checks row counts, labels dq_raw synthetic=true, creates dq_results
 ```
 

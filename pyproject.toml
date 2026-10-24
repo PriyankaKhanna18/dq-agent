@@ -10,8 +10,8 @@ dependencies = [
     "deepagents==0.7.32",
     "langchain==1.4.7",
     "langchain-core==1.7.0",
-    "langchain-anthropic==1.7.6",
-    "anthropic==1.17.0",
+    "langchain-google-genai==4.4.2",
+    "google-genai==2.33.0",
     "pydantic==2.14.1",
     "Jinja2==3.1.6",
     "google-cloud-bigquery==3.46.2",
@@ -38,5 +38,5 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 markers = [
     "bigquery: needs BigQuery credentials in .env (skipped otherwise)",
-    "llm: calls the LLM provider (skipped unless ANTHROPIC_API_KEY is set and RUN_LLM_TESTS=1)",
+    "llm: calls the LLM provider (skipped unless GOOGLE_GEMINI_KEY is set and RUN_LLM_TESTS=1)",
 ]

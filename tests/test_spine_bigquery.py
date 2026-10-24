@@ -10,8 +10,12 @@ from dq_agent.profiler import profile, row_counts
 from dq_agent.settings import Env
 
 pytestmark = pytest.mark.bigquery
-if not os.environ.get("GOOGLE_APPLICATION_CREDENTIALS") or not os.path.exists(os.environ["GOOGLE_APPLICATION_CREDENTIALS"]):
-    pytest.skip("no BigQuery credentials in .env", allow_module_level=True)
+try:
+    import google.auth
+
+    google.auth.default()
+except Exception:  # noqa: BLE001
+    pytest.skip("no Application Default Credentials (run: gcloud auth application-default login)", allow_module_level=True)
 
 ENV = Env()
 EXPECTED = {r["rule_id"]: r for r in csv.DictReader(open(ROOT / "evals" / "expected_results.csv"))}

@@ -12,7 +12,7 @@ from . import compiler
 from .profiler import MASKING_DEFERRED_NOTE
 from .settings import ROOT
 
-PACKAGES = ("langgraph", "deepagents", "langchain", "langchain-core", "langchain-anthropic", "anthropic", "pydantic",
+PACKAGES = ("langgraph", "deepagents", "langchain", "langchain-core", "langchain-google-genai", "google-genai", "pydantic",
             "Jinja2", "google-cloud-bigquery", "streamlit")
 
 
