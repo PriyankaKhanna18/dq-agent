@@ -215,7 +215,8 @@ def chat_model(name: str, models: dict):
         from langchain_cohere import ChatCohere
 
         return ChatCohere(cohere_api_key=os.environ.get("COHERE_API_KEY"),
-                          max_tokens=int(models.get("max_tokens", 16000)), **kw)
+                          max_tokens=int(models.get("max_tokens", 16000)),
+                          timeout_seconds=float(models.get("timeout_seconds", 600)), **kw)
     raise ValueError(f"unknown provider {provider!r} in config/models.yaml")
 
 

@@ -29,6 +29,15 @@ def graph():
     return orch.build_graph(checkpointer=orch.sqlite_checkpointer())
 
 
+def run_step(inp, cfg) -> None:
+    """Advance the graph. A failure (model timeout, quota) leaves the run at its last checkpoint,
+    so it can be resumed from the failed step instead of starting over."""
+    try:
+        g.invoke(inp, cfg)
+    except Exception as e:  # noqa: BLE001 - shown to the reviewer, run stays resumable
+        st.session_state["last_error"] = f"{type(e).__name__}: {e}"
+
+
 g = graph()
 env = Env()
 
@@ -42,7 +51,7 @@ with st.sidebar:
         state = orch.initial_state(env.client_id, flags)
         st.session_state["thread"] = state["run_id"]
         with st.spinner("Profiling and drafting specifications…"):
-            g.invoke(state, {"configurable": {"thread_id": state["run_id"]}})
+            run_step(state, {"configurable": {"thread_id": state["run_id"]}})
         st.rerun()
     if thread:
         st.session_state["thread"] = thread
@@ -64,6 +73,18 @@ if not values:
 u = values.get("usage") or {}
 st.caption(f"Status: {values.get('status')} · LLM calls: {u.get('llm_calls', 0)} · tokens: {u.get('total_tokens', 0)} · "
            f"validator retries: {values.get('validator_retries_total', 0)} · approval edits: {values.get('approval_edits', 0)}")
+
+err = st.session_state.pop("last_error", None)
+if err:
+    st.error(f"The last step failed: {err[:500]}")
+if g.get_state(cfg).next and not orch.interrupt_payload(g, cfg):
+    st.warning(f"The run stopped before finishing (next step: {', '.join(g.get_state(cfg).next)}). "
+               "Nothing is lost; resume to retry from that step.")
+    if st.button("Resume from the failed step", type="primary"):
+        with st.spinner("Resuming…"):
+            run_step(None, cfg)
+        st.rerun()
+    st.stop()
 
 if values.get("status") == "stopped_validation":
     st.error(values.get("report"))
@@ -134,7 +155,7 @@ if payload:
         for a in answers.values():
             a.update(person=person.strip(), time=now_iso())
         with st.spinner("Applying decisions (redrafting, or executing approved rules)…"):
-            g.invoke(Command(resume=answers), cfg)
+            run_step(Command(resume=answers), cfg)
         st.rerun()
 elif values.get("status") == "done":
     st.success(values.get("report"))

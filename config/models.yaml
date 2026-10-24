@@ -7,3 +7,5 @@ grader_model: command-a-03-2025
 router_model: command-r7b-12-2024
 # command-a-plus-05-2026 rejects the tool_plan field langchain-cohere 0.6.0 sends back in deep-agent tool loops.
 max_tokens: 16000
+# A 25-rule batch from command-a can take several minutes; the client default (300 s) timed out.
+timeout_seconds: 600
