@@ -1,0 +1,6 @@
+# Each deep agent pattern sits behind a flag so it can be ablated.
+# All off = one structured-output LLM call over the whole batch (baseline).
+USE_SKILLS: false
+USE_MEMORY: false
+USE_SUBAGENTS: false
+USE_RUBRIC: false

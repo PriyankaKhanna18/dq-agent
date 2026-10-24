@@ -1,0 +1,437 @@
+[
+  {
+    "rule_id": "R01",
+    "fits_template": true,
+    "dimension": "no_data",
+    "table": "customers",
+    "columns": [
+      "full_name_en"
+    ],
+    "filter": [],
+    "parameters": {
+      "treat_blank_as_null": true
+    },
+    "severity": "high",
+    "owner": "Customer Data Steward",
+    "description": "Every customer must have an English full name recorded."
+  },
+  {
+    "rule_id": "R02",
+    "fits_template": true,
+    "dimension": "no_data",
+    "table": "customers",
+    "columns": [
+      "date_of_birth"
+    ],
+    "filter": [],
+    "parameters": {
+      "treat_blank_as_null": true
+    },
+    "severity": "high",
+    "owner": "Customer Data Steward",
+    "description": "Date of birth must be provided for every customer."
+  },
+  {
+    "rule_id": "R03",
+    "fits_template": true,
+    "dimension": "no_data",
+    "table": "accounts",
+    "columns": [
+      "currency"
+    ],
+    "filter": [],
+    "parameters": {
+      "treat_blank_as_null": true
+    },
+    "severity": "high",
+    "owner": "Account Operations",
+    "description": "Every account must have a currency."
+  },
+  {
+    "rule_id": "R04",
+    "fits_template": true,
+    "dimension": "no_data",
+    "table": "transactions",
+    "columns": [
+      "amount"
+    ],
+    "filter": [],
+    "parameters": {
+      "treat_blank_as_null": true
+    },
+    "severity": "high",
+    "owner": "Financial Crime Compliance",
+    "description": "Every transaction must have an amount."
+  },
+  {
+    "rule_id": "R05",
+    "fits_template": true,
+    "dimension": "range",
+    "table": "transactions",
+    "columns": [
+      "amount"
+    ],
+    "filter": [],
+    "parameters": {
+      "min": 0.01,
+      "max": 5000000
+    },
+    "severity": "medium",
+    "owner": "Financial Crime Compliance",
+    "description": "Transaction amounts must be greater than zero and not exceed 5,000,000."
+  },
+  {
+    "rule_id": "R06",
+    "fits_template": true,
+    "dimension": "range",
+    "table": "customers",
+    "columns": [
+      "onboarding_date"
+    ],
+    "filter": [],
+    "parameters": {
+      "min": "2010-01-01",
+      "max": "2026-10-23"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "Customer onboarding dates must fall between January 1, 2010 and today."
+  },
+  {
+    "rule_id": "R07",
+    "fits_template": true,
+    "dimension": "range",
+    "table": "accounts",
+    "columns": [
+      "opening_date"
+    ],
+    "filter": [],
+    "parameters": {
+      "min": "2000-01-01",
+      "max": "2026-10-23"
+    },
+    "severity": "medium",
+    "owner": "Account Operations",
+    "description": "Account opening dates must fall between January 1, 2000 and today."
+  },
+  {
+    "rule_id": "R08",
+    "fits_template": true,
+    "dimension": "range",
+    "table": "customers",
+    "columns": [
+      "risk_score"
+    ],
+    "filter": [],
+    "parameters": {
+      "min": 0,
+      "max": 100
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "Customer risk scores must be between 0 and 100."
+  },
+  {
+    "rule_id": "R09",
+    "fits_template": true,
+    "dimension": "duplicate",
+    "table": "customers",
+    "columns": [
+      "customer_id"
+    ],
+    "filter": [],
+    "parameters": {
+      "key_columns": [
+        "customer_id"
+      ]
+    },
+    "severity": "high",
+    "owner": "Customer Data Steward",
+    "description": "Customer IDs must be unique."
+  },
+  {
+    "rule_id": "R10",
+    "fits_template": true,
+    "dimension": "duplicate",
+    "table": "customers",
+    "columns": [
+      "national_id"
+    ],
+    "filter": [
+      {
+        "column": "national_id",
+        "op": "is_not_null",
+        "value": null
+      }
+    ],
+    "parameters": {
+      "key_columns": [
+        "national_id"
+      ]
+    },
+    "severity": "high",
+    "owner": "Customer Data Steward",
+    "description": "No two customers may share the same national ID."
+  },
+  {
+    "rule_id": "R11",
+    "fits_template": true,
+    "dimension": "duplicate",
+    "table": "transactions",
+    "columns": [
+      "txn_id"
+    ],
+    "filter": [],
+    "parameters": {
+      "key_columns": [
+        "txn_id"
+      ]
+    },
+    "severity": "high",
+    "owner": "Financial Crime Compliance",
+    "description": "Transaction IDs must be unique."
+  },
+  {
+    "rule_id": "R12",
+    "fits_template": true,
+    "dimension": "reference_data",
+    "table": "customers",
+    "columns": [
+      "nationality_code"
+    ],
+    "filter": [],
+    "parameters": {
+      "reference_table": "ref_countries",
+      "reference_column": "country_code"
+    },
+    "severity": "high",
+    "owner": "Customer Data Steward",
+    "description": "Customer nationality must be a valid country code from the country reference list."
+  },
+  {
+    "rule_id": "R13",
+    "fits_template": true,
+    "dimension": "reference_data",
+    "table": "accounts",
+    "columns": [
+      "currency"
+    ],
+    "filter": [],
+    "parameters": {
+      "allowed_values": [
+        "AED",
+        "USD",
+        "EUR",
+        "GBP",
+        "SAR"
+      ]
+    },
+    "severity": "high",
+    "owner": "Account Operations",
+    "description": "Account currency must be one of AED, USD, EUR, GBP or SAR."
+  },
+  {
+    "rule_id": "R14",
+    "fits_template": false,
+    "table": "transactions",
+    "columns": [
+      "txn_date"
+    ],
+    "note": "Long-tail rule (cross-table or conditional). Not expected to compile from templates; handled by the Stage 2 fallback path."
+  },
+  {
+    "rule_id": "R15",
+    "fits_template": true,
+    "dimension": "reference_data",
+    "table": "transactions",
+    "columns": [
+      "counterparty_country"
+    ],
+    "filter": [
+      {
+        "column": "counterparty_country",
+        "op": "is_not_null",
+        "value": null
+      }
+    ],
+    "parameters": {
+      "reference_table": "ref_countries",
+      "reference_column": "country_code"
+    },
+    "severity": "high",
+    "owner": "Financial Crime Compliance",
+    "description": "Counterparty country, when provided, must be a valid country code from the country reference list."
+  },
+  {
+    "rule_id": "R16",
+    "fits_template": true,
+    "dimension": "data_type",
+    "table": "customers",
+    "columns": [
+      "date_of_birth"
+    ],
+    "filter": [],
+    "parameters": {
+      "expected_type": "DATE"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "Customer date of birth must be a valid date."
+  },
+  {
+    "rule_id": "R17",
+    "fits_template": true,
+    "dimension": "data_type",
+    "table": "accounts",
+    "columns": [
+      "branch_code"
+    ],
+    "filter": [],
+    "parameters": {
+      "expected_type": "INT64"
+    },
+    "severity": "medium",
+    "owner": "Account Operations",
+    "description": "Account branch code must be numeric."
+  },
+  {
+    "rule_id": "R18",
+    "fits_template": true,
+    "dimension": "data_type",
+    "table": "customers",
+    "columns": [
+      "kyc_review_date"
+    ],
+    "filter": [],
+    "parameters": {
+      "expected_type": "DATE"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "KYC review date must be a valid date."
+  },
+  {
+    "rule_id": "R19",
+    "fits_template": true,
+    "dimension": "pattern",
+    "table": "customers",
+    "columns": [
+      "national_id"
+    ],
+    "filter": [],
+    "parameters": {
+      "regex": "^784-[0-9]{4}-[0-9]{7}-[0-9]$"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "National ID must follow the format 784-YYYY-NNNNNNN-C."
+  },
+  {
+    "rule_id": "R20",
+    "fits_template": true,
+    "dimension": "pattern",
+    "table": "customers",
+    "columns": [
+      "email"
+    ],
+    "filter": [],
+    "parameters": {
+      "regex": "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "Customer email addresses must be in a valid format."
+  },
+  {
+    "rule_id": "R21",
+    "fits_template": true,
+    "dimension": "pattern",
+    "table": "customers",
+    "columns": [
+      "phone"
+    ],
+    "filter": [
+      {
+        "column": "residence_country",
+        "op": "=",
+        "value": "AE"
+      }
+    ],
+    "parameters": {
+      "regex": "^\\+971[0-9]{9}$"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "Phone numbers of customers resident in the UAE must be in the format +971 followed by nine digits."
+  },
+  {
+    "rule_id": "R22",
+    "fits_template": true,
+    "dimension": "pattern",
+    "table": "accounts",
+    "columns": [
+      "account_id"
+    ],
+    "filter": [],
+    "parameters": {
+      "regex": "^AC[0-9]{8}$"
+    },
+    "severity": "medium",
+    "owner": "Account Operations",
+    "description": "Account IDs must be the letters AC followed by eight digits."
+  },
+  {
+    "rule_id": "R23",
+    "fits_template": true,
+    "dimension": "language",
+    "table": "customers",
+    "columns": [
+      "full_name_ar"
+    ],
+    "filter": [
+      {
+        "column": "full_name_ar",
+        "op": "is_not_null",
+        "value": null
+      }
+    ],
+    "parameters": {
+      "expected_script": "Arabic"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "Arabic names must be written in Arabic script."
+  },
+  {
+    "rule_id": "R24",
+    "fits_template": true,
+    "dimension": "language",
+    "table": "customers",
+    "columns": [
+      "full_name_en"
+    ],
+    "filter": [
+      {
+        "column": "full_name_en",
+        "op": "is_not_null",
+        "value": null
+      }
+    ],
+    "parameters": {
+      "expected_script": "Latin"
+    },
+    "severity": "medium",
+    "owner": "Customer Data Steward",
+    "description": "English names must be written in Latin script."
+  },
+  {
+    "rule_id": "R25",
+    "fits_template": false,
+    "table": "customers",
+    "columns": [
+      "risk_rating",
+      "kyc_status"
+    ],
+    "note": "Long-tail rule (cross-table or conditional). Not expected to compile from templates; handled by the Stage 2 fallback path."
+  }
+]

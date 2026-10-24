@@ -1,0 +1,19 @@
+{
+  "_doc": "Each case mutates the golden specs; the validator must reject it with the named check.",
+  "cases": [
+    {"name": "missing_column", "check": "schema", "rule_id": "R01",
+     "mutate": {"set": {"columns": ["full_name_english"]}}},
+    {"name": "invented_figure", "check": "figures", "rule_id": "R08",
+     "mutate": {"set": {"description": "Risk scores must be between 0 and 100; today 4321 customers are above that."}}},
+    {"name": "dropped_rule", "check": "coverage", "rule_id": "R11", "mutate": {"drop": true}},
+    {"name": "duplicated_rule", "check": "coverage", "rule_id": "R09", "mutate": {"duplicate": true}},
+    {"name": "unknown_rule_id", "check": "coverage", "rule_id": "R03", "mutate": {"set": {"rule_id": "R99"}}},
+    {"name": "bad_parameters", "check": "parameters", "rule_id": "R05", "mutate": {"set": {"parameters": {"min": null, "max": null}}}},
+    {"name": "bad_profile_ref", "check": "profile_ref", "rule_id": "R12", "mutate": {"set": {"profile_refs": ["customers.nationality.top_values"]}}},
+    {"name": "bad_filter_operator", "check": "filter", "rule_id": "R21",
+     "mutate": {"set": {"filter": [{"column": "residence_country", "op": "LIKE", "value": "AE"}]}}},
+    {"name": "filter_unknown_column", "check": "filter", "rule_id": "R23",
+     "mutate": {"set": {"filter": [{"column": "arabic_name", "op": "is_not_null", "value": null}]}}},
+    {"name": "unparseable_dimension", "check": "parse", "rule_id": "R16", "mutate": {"set": {"dimension": "freshness"}}}
+  ]
+}

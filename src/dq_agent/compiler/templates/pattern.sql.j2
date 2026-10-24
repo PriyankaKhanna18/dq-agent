@@ -1,0 +1,2 @@
+{% extends "_base.sql.j2" %}
+{% block failed %}{{ col }} IS NOT NULL AND NOT REGEXP_CONTAINS({{ col_str }}, @p_regex){% endblock %}

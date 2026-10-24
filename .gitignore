@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.json.key
+service-account*.json
+runs/
+*.sqlite
+*.sqlite-*
+evals/results/raw/

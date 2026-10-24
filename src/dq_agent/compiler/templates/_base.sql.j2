@@ -1,0 +1,27 @@
+-- dq-agent check {{ spec.rule_id }} | dimension={{ spec.dimension.value }} | table={{ spec.table }}
+WITH source AS (
+  SELECT * FROM {{ q(spec.table) }}
+),
+filtered AS (
+  SELECT * FROM source
+{%- if where %}
+  WHERE {{ where }}
+{%- endif %}
+),
+flagged AS (
+  SELECT filtered.*, ({% block failed %}{% endblock %}) AS dq_failed
+  FROM filtered
+{%- block joins %}{% endblock %}
+)
+{%- if mode == "examples" %}
+SELECT {{ example_cols }}
+FROM flagged
+WHERE dq_failed
+LIMIT 5
+{%- else %}
+SELECT
+  COUNT(*) AS evaluated,
+  COUNTIF(dq_failed) AS failing,
+  (SELECT COUNT(*) FROM source) - COUNT(*) AS excluded_by_filter
+FROM flagged
+{%- endif %}

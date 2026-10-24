@@ -1,0 +1,6 @@
+{% extends "_base.sql.j2" %}
+{% block failed %}{% if ref_table %}filtered.{{ col }} IS NOT NULL AND dq_ref.dq_ref_key IS NULL{% else %}{{ col }} IS NOT NULL AND {{ col_str }} NOT IN UNNEST(@p_allowed){% endif %}{% endblock %}
+{% block joins %}{% if ref_table %}
+  LEFT JOIN (SELECT DISTINCT {{ ref_col_str }} AS dq_ref_key FROM {{ ref_table }} WHERE {{ ref_col }} IS NOT NULL) AS dq_ref
+    ON {{ col_str_qualified }} = dq_ref.dq_ref_key
+{%- endif %}{% endblock %}

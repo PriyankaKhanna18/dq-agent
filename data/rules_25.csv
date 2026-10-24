@@ -1,0 +1,26 @@
+rule_id,text
+R01,Every customer must have an English full name recorded.
+R02,Date of birth must be provided for every customer.
+R03,Every account must have a currency.
+R04,Every transaction must have an amount.
+R05,"Transaction amounts must be greater than zero and not exceed 5,000,000."
+R06,"Customer onboarding dates must fall between January 1, 2010 and today."
+R07,"Account opening dates must fall between January 1, 2000 and today."
+R08,Customer risk scores must be between 0 and 100.
+R09,Customer IDs must be unique.
+R10,No two customers may share the same national ID.
+R11,Transaction IDs must be unique.
+R12,Customer nationality must be a valid country code from the country reference list.
+R13,"Account currency must be one of AED, USD, EUR, GBP or SAR."
+R14,A transaction must not be dated before the opening date of its account.
+R15,"Counterparty country, when provided, must be a valid country code from the country reference list."
+R16,Customer date of birth must be a valid date.
+R17,Account branch code must be numeric.
+R18,KYC review date must be a valid date.
+R19,National ID must follow the format 784-YYYY-NNNNNNN-C.
+R20,Customer email addresses must be in a valid format.
+R21,Phone numbers of customers resident in the UAE must be in the format +971 followed by nine digits.
+R22,Account IDs must be the letters AC followed by eight digits.
+R23,Arabic names must be written in Arabic script.
+R24,English names must be written in Latin script.
+R25,Customers rated high risk must have a verified KYC status.

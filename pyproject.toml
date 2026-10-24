@@ -1,0 +1,42 @@
+[project]
+name = "dq-agent"
+version = "0.1.0"
+description = "Agent-driven pipeline that turns English data quality rules into approved, executable BigQuery checks"
+requires-python = ">=3.11"
+# Exact pins; the full transitive lockfile is requirements.lock (pip freeze).
+dependencies = [
+    "langgraph==1.2.17",
+    "langgraph-checkpoint-sqlite",
+    "deepagents==0.7.32",
+    "langchain==1.4.7",
+    "langchain-core==1.7.0",
+    "langchain-anthropic==1.7.6",
+    "anthropic==1.17.0",
+    "pydantic==2.14.1",
+    "Jinja2==3.1.6",
+    "google-cloud-bigquery==3.46.2",
+    "streamlit==1.66.1",
+    "pytest==9.1.1",
+    "pyyaml",
+    "python-dotenv",
+    "pandas",
+    "db-dtypes",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dq_agent = ["compiler/templates/*.sql.j2"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "bigquery: needs BigQuery credentials in .env (skipped otherwise)",
+    "llm: calls the LLM provider (skipped unless ANTHROPIC_API_KEY is set and RUN_LLM_TESTS=1)",
+]

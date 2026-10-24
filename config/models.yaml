@@ -1,0 +1,6 @@
+# Model names pinned here; API key comes from ANTHROPIC_API_KEY in .env.
+provider: anthropic
+drafter_model: claude-sonnet-5-5
+grader_model: claude-haiku-5-5
+router_model: claude-haiku-5-5
+max_tokens: 16000

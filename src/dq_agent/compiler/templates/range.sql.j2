@@ -1,0 +1,2 @@
+{% extends "_base.sql.j2" %}
+{% block failed %}{{ col }} IS NOT NULL AND ({% if has_min %}{{ col }} < {{ p_min }}{% endif %}{% if has_min and has_max %} OR {% endif %}{% if has_max %}{{ col }} > {{ p_max }}{% endif %}){% endblock %}

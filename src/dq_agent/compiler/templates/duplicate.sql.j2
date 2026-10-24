@@ -1,0 +1,2 @@
+{% extends "_base.sql.j2" %}
+{% block failed %}{% for k in keys %}{{ k }} IS NOT NULL AND {% endfor %}ROW_NUMBER() OVER (PARTITION BY {{ keys | join(", ") }}) > 1{% endblock %}
