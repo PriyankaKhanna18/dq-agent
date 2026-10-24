@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "kyc_review_date"
+  ],
+  "description": "KYC review date must be a valid date.",
+  "dimension": "data_type",
+  "filter": [],
+  "owner": "Compliance Team",
+  "parameters": {
+    "expected_type": "DATE"
+  },
+  "profile_refs": [
+    "customers.kyc_review_date.type"
+  ],
+  "rule_id": "R18",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}

@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000198",
+      "kyc_review_date": "2025-02-30"
+    },
+    {
+      "customer_id": "C000986",
+      "kyc_review_date": "TBD"
+    },
+    {
+      "customer_id": "C000637",
+      "kyc_review_date": "31/12/2025"
+    },
+    {
+      "customer_id": "C000444",
+      "kyc_review_date": "N/A"
+    },
+    {
+      "customer_id": "C000706",
+      "kyc_review_date": "2025-13-45"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 7,
+  "masking_mode": "none",
+  "rule_id": "R18"
+}
