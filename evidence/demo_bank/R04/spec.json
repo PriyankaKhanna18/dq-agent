@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "amount"
+  ],
+  "description": "Every transaction must have an amount.",
+  "dimension": "no_data",
+  "filter": [],
+  "owner": "Transaction Data Team",
+  "parameters": {
+    "treat_blank_as_null": false
+  },
+  "profile_refs": [
+    "transactions.amount.null_count"
+  ],
+  "rule_id": "R04",
+  "severity": "high",
+  "suggested_enhancements": [],
+  "table": "transactions"
+}

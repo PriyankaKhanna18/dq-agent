@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 5006,
+  "examples": [
+    {
+      "amount": null,
+      "txn_id": "T100002975"
+    },
+    {
+      "amount": null,
+      "txn_id": "T100000757"
+    },
+    {
+      "amount": null,
+      "txn_id": "T100000822"
+    },
+    {
+      "amount": null,
+      "txn_id": "T100004927"
+    },
+    {
+      "amount": null,
+      "txn_id": "T100001503"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 11,
+  "masking_mode": "none",
+  "rule_id": "R04"
+}
