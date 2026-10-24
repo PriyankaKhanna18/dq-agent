@@ -165,7 +165,7 @@ def _decode_json_strings(model: type[BaseModel], data):
         elif isinstance(ann, type) and issubclass(ann, BaseModel):
             data[name] = _decode_json_strings(ann, val)
         elif (ann is dict or typing.get_origin(ann) is dict) and isinstance(val, str):
-            data[name] = json.loads(val) if val.strip() else {}
+            data[name] = _loads_lenient(val) if val.strip() else {}
     return data
 
 
