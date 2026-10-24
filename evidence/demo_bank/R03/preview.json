@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1500,
+  "examples": [
+    {
+      "account_id": "AC10000129",
+      "currency": "AED"
+    },
+    {
+      "account_id": "AC10000878",
+      "currency": "USD"
+    },
+    {
+      "account_id": "AC10001178",
+      "currency": "AED"
+    },
+    {
+      "account_id": "AC10000053",
+      "currency": "USD"
+    },
+    {
+      "account_id": "AC10000361",
+      "currency": "USD"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 1490,
+  "masking_mode": "none",
+  "rule_id": "R03"
+}

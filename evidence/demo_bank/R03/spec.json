@@ -1,0 +1,20 @@
+{
+  "columns": [
+    "currency"
+  ],
+  "description": "Every account must have a currency.",
+  "dimension": "reference_data",
+  "filter": [],
+  "owner": "Account Data Team",
+  "parameters": {
+    "reference_column": "country_code",
+    "reference_table": "ref_countries"
+  },
+  "profile_refs": [
+    "accounts.currency.null_count"
+  ],
+  "rule_id": "R03",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "accounts"
+}
