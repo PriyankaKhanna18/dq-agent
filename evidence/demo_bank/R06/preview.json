@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000336",
+      "onboarding_date": "2026-11-20"
+    },
+    {
+      "customer_id": "C000736",
+      "onboarding_date": "2009-12-31"
+    },
+    {
+      "customer_id": "C000157",
+      "onboarding_date": "2001-06-30"
+    },
+    {
+      "customer_id": "C000708",
+      "onboarding_date": "2027-02-15"
+    },
+    {
+      "customer_id": "C000477",
+      "onboarding_date": "2026-12-01"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 8,
+  "masking_mode": "none",
+  "rule_id": "R06"
+}

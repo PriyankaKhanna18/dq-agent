@@ -1,0 +1,21 @@
+{
+  "columns": [
+    "onboarding_date"
+  ],
+  "description": "Customer onboarding dates must fall between January 1, 2010 and today.",
+  "dimension": "range",
+  "filter": [],
+  "owner": "Customer Data Team",
+  "parameters": {
+    "max": "2026-10-24",
+    "min": "2010-01-01"
+  },
+  "profile_refs": [
+    "customers.onboarding_date.min",
+    "customers.onboarding_date.max"
+  ],
+  "rule_id": "R06",
+  "severity": "medium",
+  "suggested_enhancements": [],
+  "table": "customers"
+}
