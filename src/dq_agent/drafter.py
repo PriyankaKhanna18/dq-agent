@@ -147,25 +147,35 @@ def _plain_call(rules, profile, memory, feedback, previous, models, usage) -> Dr
 _profile_registered: set[str] = set()
 
 
+READ_ONLY_FS_TOOLS = ["ls", "read_file", "glob", "grep"]
+
+
 def _deep_agent(models: dict, skills_root: Path):
-    """A Deep Agent with read-only skills. No write tools, no shell, no general-purpose subagent."""
-    from deepagents import (FilesystemPermission, GeneralPurposeSubagentProfile, HarnessProfile, create_deep_agent,
-                            register_harness_profile)
+    """A Deep Agent that can only read skills/. No write or delete tools, no shell, no general-purpose subagent.
+
+    The backend root is skills/ itself, so the agent cannot reach data/ or any other repository file.
+    """
+    from deepagents import (FilesystemMiddleware, FilesystemPermission, GeneralPurposeSubagentProfile, HarnessProfile,
+                            create_deep_agent, register_harness_profile)
+    from deepagents._models import get_model_identifier, get_model_provider
     from deepagents.backends.filesystem import FilesystemBackend
 
-    name = models["drafter_model"]
-    key = f"anthropic:{name}"
+    model = chat_model(models["drafter_model"], models)
+    provider, ident = get_model_provider(model), get_model_identifier(model)
+    key = f"{provider}:{ident}" if ident else provider
     if key not in _profile_registered:
         register_harness_profile(key, HarnessProfile(
-            excluded_tools=frozenset({"write_file", "edit_file", "execute", "write_todos"}),
+            excluded_tools=frozenset({"write_todos", "execute"}),
             general_purpose_subagent=GeneralPurposeSubagentProfile(enabled=False)))
         _profile_registered.add(key)
+    backend = FilesystemBackend(root_dir=skills_root, virtual_mode=True)
     return create_deep_agent(
-        model=chat_model(name, models),
+        model=model,
         tools=[],
         system_prompt=SYSTEM.format(today=_today()) + "\n" + SKILLS_NOTE,
-        skills=["/skills/"],
-        backend=FilesystemBackend(root_dir=skills_root, virtual_mode=True),
+        skills=["/"],
+        backend=backend,
+        middleware=[FilesystemMiddleware(backend=backend, tools=READ_ONLY_FS_TOOLS)],
         permissions=[FilesystemPermission(operations=["write"], paths=["/**"], mode="deny")],
         response_format=DraftResult,
     )
