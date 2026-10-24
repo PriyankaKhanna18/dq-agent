@@ -1,0 +1,35 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 5006,
+  "examples": [
+    {
+      "amount": "9999999.0",
+      "txn_id": "T100004594",
+      "txn_type": "DEBIT"
+    },
+    {
+      "amount": "5000001.0",
+      "txn_id": "T100003325",
+      "txn_type": "DEBIT"
+    },
+    {
+      "amount": "-1.0",
+      "txn_id": "T100000063",
+      "txn_type": "CREDIT"
+    },
+    {
+      "amount": "12000000.0",
+      "txn_id": "T100003833",
+      "txn_type": "CREDIT"
+    },
+    {
+      "amount": "7500000.0",
+      "txn_id": "T100003872",
+      "txn_type": "CREDIT"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 11,
+  "masking_mode": "none",
+  "rule_id": "R05"
+}
