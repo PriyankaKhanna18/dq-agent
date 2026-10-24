@@ -9,3 +9,4 @@ runs/
 *.sqlite
 *.sqlite-*
 evals/results/raw/
+*.egg-info/
