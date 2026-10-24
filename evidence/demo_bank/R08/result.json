@@ -1,0 +1,9 @@
+{
+  "dimension": "range",
+  "evaluated": 1005,
+  "excluded_by_filter": 0,
+  "failing": 6,
+  "rule_id": "R08",
+  "score": 0.99403,
+  "table": "customers"
+}

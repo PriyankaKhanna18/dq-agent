@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1005,
+  "examples": [
+    {
+      "customer_id": "C000296",
+      "risk_score": "101"
+    },
+    {
+      "customer_id": "C000729",
+      "risk_score": "999"
+    },
+    {
+      "customer_id": "C000120",
+      "risk_score": "-1"
+    },
+    {
+      "customer_id": "C000735",
+      "risk_score": "-5"
+    },
+    {
+      "customer_id": "C000766",
+      "risk_score": "250"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 6,
+  "masking_mode": "none",
+  "rule_id": "R08"
+}
