@@ -1,6 +1,6 @@
 # Model names pinned here; API key comes from GOOGLE_GEMINI_KEY in .env.
 provider: google_genai
-drafter_model: gemini-3.8-flash
+drafter_model: gemini-3.5-flash
 grader_model: gemini-3.5-flash
 router_model: gemini-3.1-flash-lite
 max_tokens: 16000

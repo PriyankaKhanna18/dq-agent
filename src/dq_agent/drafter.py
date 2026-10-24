@@ -118,6 +118,11 @@ def _user_prompt(rules: list[Rule], profile: Profile, memory: str | None, feedba
 
 # ---------- model construction ----------
 
+# Gemini's default structured mode can answer in prose ("Here is the JSON..."); json_schema
+# constrains decoding to the Pydantic schema. Anthropic accepts the same method name.
+STRUCTURED_METHOD = "json_schema"
+
+
 def chat_model(name: str, models: dict):
     provider = models.get("provider", "google_genai")
     kw: dict[str, Any] = {"model": name, "max_retries": 3}
@@ -147,7 +152,7 @@ def _today() -> str:
 
 
 def _plain_call(rules, profile, memory, feedback, previous, models, usage) -> DraftResult:
-    llm = chat_model(models["drafter_model"], models).with_structured_output(DraftResult)
+    llm = chat_model(models["drafter_model"], models).with_structured_output(DraftResult, method=STRUCTURED_METHOD)
     msgs = [SystemMessage(SYSTEM.format(today=_today())),
             HumanMessage(_user_prompt(rules, profile, memory, feedback, previous))]
     return llm.invoke(msgs, config={"callbacks": [usage]})
@@ -222,7 +227,7 @@ class Routing(BaseModel):
 
 def _route(rules: list[Rule], profile: Profile, models: dict, usage: Usage) -> dict[str, list[Rule]]:
     schema = {t.name: list(t.columns) for t in profile.tables.values()}
-    llm = chat_model(models.get("router_model", models["drafter_model"]), models).with_structured_output(Routing)
+    llm = chat_model(models.get("router_model", models["drafter_model"]), models).with_structured_output(Routing, method=STRUCTURED_METHOD)
     out: Routing = llm.invoke([
         SystemMessage("Assign each data quality rule to the one table whose rows it checks. Use 'unfit' only when the "
                       "rule needs columns from two tables. Return every rule_id exactly once."),
@@ -296,7 +301,7 @@ def grade(rules: list[Rule], draft: DraftResult, models: dict, usage: Usage) -> 
         return []
     text = {r.rule_id: r.text for r in rules}
     payload = [{"rule": text.get(s.rule_id, ""), "spec": s.model_dump(mode="json")} for s in draft.specs]
-    llm = chat_model(models["grader_model"], models).with_structured_output(Grades)
+    llm = chat_model(models["grader_model"], models).with_structured_output(Grades, method=STRUCTURED_METHOD)
     out: Grades = llm.invoke([SystemMessage(RUBRIC), HumanMessage(json.dumps(payload, ensure_ascii=False))],
                              config={"callbacks": [usage]})
     return out.grades
