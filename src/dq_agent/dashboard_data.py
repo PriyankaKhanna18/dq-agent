@@ -64,7 +64,11 @@ def load_evidence(client_id: str, repo: Path = ROOT) -> pd.DataFrame:
             dimension=spec["dimension"], table_name=spec["table"], columns=", ".join(spec["columns"]),
             severity=spec["severity"], owner=spec["owner"], filter=spec.get("filter") or [],
             parameters=spec.get("parameters") or {}, decided_by=dec.get("person", ""), decided_at=dec.get("time", ""),
-            decision=dec.get("decision", ""), examples=prev.get("examples") or [],
+            decision=dec.get("decision", ""), comment=dec.get("comment", ""),
+            suggestions=spec.get("suggested_enhancements") or [],
+            suggestions_accepted=dec.get("suggestions_accepted") or [], profile_refs=spec.get("profile_refs") or [],
+            preview_evaluated=prev.get("evaluated"), preview_failing=prev.get("failing"),
+            preview_excluded=prev.get("excluded_by_filter"), examples=prev.get("examples") or [],
             sql=(folder / "query.sql").read_text() if (folder / "query.sql").exists() else ""))
     return pd.DataFrame(rows)
 
@@ -106,6 +110,19 @@ def group_scores(view: pd.DataFrame, by: str) -> pd.DataFrame:
     g = view.groupby(by).agg(mean_score=("score", "mean"), rules=("rule_id", "count"), failing_rows=("failing", "sum"),
                              below_healthy=("status", lambda s: int((s != "Healthy").sum())))
     return g.reset_index().sort_values("mean_score").reset_index(drop=True)
+
+
+def all_rules(results: pd.DataFrame, evidence: pd.DataFrame, repo: Path = ROOT) -> pd.DataFrame:
+    """Every input rule in rule order: approved rules with their evidence and latest score, and rules with no
+    approved specification yet (long-tail rules that fit no template, or rules still in review)."""
+    view = rule_view(results, evidence) if not results.empty else evidence.assign(score=None, status=None)
+    if not view.empty and "dimension_label" not in view:
+        view["dimension_label"] = view["dimension"].map(lambda d: DIMENSION_LABEL.get(d, d))
+    known = set(view["rule_id"]) if not view.empty else set()
+    missing = [dict(rule_id=rid, rule_text=text, status="Not built") for rid, text in _rule_text(repo).items()
+               if rid not in known]
+    df = pd.concat([view, pd.DataFrame(missing)], ignore_index=True) if missing else view
+    return df.sort_values("rule_id").reset_index(drop=True)
 
 
 def _rule_text(repo: Path) -> dict[str, str]:
