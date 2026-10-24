@@ -1,0 +1,30 @@
+{
+  "dataset": "dq_raw",
+  "evaluated": 1500,
+  "examples": [
+    {
+      "account_id": "AC10001331",
+      "branch_code": "12-34"
+    },
+    {
+      "account_id": "AC10000879",
+      "branch_code": "BR-12"
+    },
+    {
+      "account_id": "AC10000793",
+      "branch_code": "x"
+    },
+    {
+      "account_id": "AC10000059",
+      "branch_code": "ten"
+    },
+    {
+      "account_id": "AC10000312",
+      "branch_code": "--"
+    }
+  ],
+  "excluded_by_filter": 0,
+  "failing": 8,
+  "masking_mode": "none",
+  "rule_id": "R17"
+}

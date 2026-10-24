@@ -1,0 +1,19 @@
+{
+  "columns": [
+    "branch_code"
+  ],
+  "description": "Account branch code must be numeric.",
+  "dimension": "data_type",
+  "filter": [],
+  "owner": "Account Data Team",
+  "parameters": {
+    "expected_type": "INT64"
+  },
+  "profile_refs": [
+    "accounts.branch_code.type"
+  ],
+  "rule_id": "R17",
+  "severity": "low",
+  "suggested_enhancements": [],
+  "table": "accounts"
+}
