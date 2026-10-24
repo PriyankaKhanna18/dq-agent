@@ -1,6 +1,8 @@
 # Each deep agent pattern sits behind a flag so it can be ablated.
 # All off = one structured-output LLM call over the whole batch (baseline).
+# Default chosen from evals/results/ablation.md (Cohere, 1 repeat): only memory
+# reduced approval edits (0.92 -> 0.12 per rule); the others added cost without gain.
 USE_SKILLS: false
-USE_MEMORY: false
+USE_MEMORY: true
 USE_SUBAGENTS: false
 USE_RUBRIC: false
