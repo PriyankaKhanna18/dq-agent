@@ -25,7 +25,11 @@ Read-only memory for the Spec Drafter. Changes to this file happen only through 
 
 ## Approved reference lists
 - Countries: the `ref_countries` table (`country_code`) is the approved country list.
-- Account currencies: AED, USD, EUR, GBP, SAR.
+- Account currencies: AED, USD, EUR, GBP, SAR. Use this list (`allowed_values`) for any rule that checks
+  which currency an account has. Never check currencies against `ref_countries`: it holds country codes.
 
 ## Earlier approval edits (rule_id, what changed, why)
-- (none yet)
+- R03 (2026-10-24, approved by priyanka): run 8027de7ac4e6 checked `accounts.currency` against
+  `ref_countries.country_code`, so 1490 of 1500 accounts failed. "Every account must have a currency" is a
+  completeness rule: dimension `no_data` with `treat_blank_as_null: true`. Whether the code is valid is
+  R13's job (the approved currency list above).
