@@ -11,13 +11,12 @@
       "value": "AE"
     }
   ],
-  "owner": "Customer Data Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "regex": "^\\+971\\d{9}$"
   },
   "profile_refs": [
-    "customers.phone.pattern_signatures",
-    "customers.residence_country.top_values"
+    "customers.phone.pattern_signatures"
   ],
   "rule_id": "R21",
   "severity": "medium",
