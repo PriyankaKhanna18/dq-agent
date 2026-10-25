@@ -16,7 +16,7 @@ deepagents==0.7.32
 distro==1.9.0
 docstring_parser==0.18.0
 # Editable Git install with no remote (dq-agent==0.1.0)
--e /Users/priyankakhanna/Library/Application Support/Claude/scratch-workspaces/2da4fd03-5bc7-42f5-a650-af942b3980b6/87bd39e7-5348-4258-acb1-30498283a174/scratch-2026-10-24-6ec18f/dq-agent
+-e .
 fastavro==1.13.1
 filelock==4.2.4
 filetype==1.2.0
