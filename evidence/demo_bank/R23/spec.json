@@ -5,7 +5,7 @@
   "description": "Arabic names must be written in Arabic script.",
   "dimension": "language",
   "filter": [],
-  "owner": "Customer Data Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "expected_script": "Arabic"
   },
@@ -13,7 +13,7 @@
     "customers.full_name_ar.pattern_signatures"
   ],
   "rule_id": "R23",
-  "severity": "low",
+  "severity": "medium",
   "suggested_enhancements": [],
   "table": "customers"
 }
