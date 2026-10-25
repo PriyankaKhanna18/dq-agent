@@ -1,6 +1,6 @@
 {
   "flags": {
-    "USE_MEMORY": false,
+    "USE_MEMORY": true,
     "USE_RUBRIC": false,
     "USE_SKILLS": false,
     "USE_SUBAGENTS": false
@@ -28,5 +28,5 @@
     "pydantic": "2.14.1",
     "streamlit": "1.66.1"
   },
-  "template_hash": "3168eef259f1f61d3f2d8fafb588bd1aa371c2e8c996c8a3e2923599c670f599"
+  "template_hash": "97340b9e55895139854bd5c32ca91136f10abf031c8023f517b0b7f9e12900d1"
 }
