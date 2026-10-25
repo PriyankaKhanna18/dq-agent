@@ -5,7 +5,7 @@
   "description": "Account IDs must be the letters AC followed by eight digits.",
   "dimension": "pattern",
   "filter": [],
-  "owner": "Account Data Team",
+  "owner": "Account Operations",
   "parameters": {
     "regex": "^AC\\d{8}$"
   },
