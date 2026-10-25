@@ -5,7 +5,7 @@
   "description": "Date of birth must be provided for every customer.",
   "dimension": "no_data",
   "filter": [],
-  "owner": "Customer Data Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "treat_blank_as_null": false
   },
