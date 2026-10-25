@@ -5,7 +5,7 @@
   "description": "English names must be written in Latin script.",
   "dimension": "language",
   "filter": [],
-  "owner": "Customer Data Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "expected_script": "Latin"
   },
@@ -13,7 +13,7 @@
     "customers.full_name_en.pattern_signatures"
   ],
   "rule_id": "R24",
-  "severity": "low",
+  "severity": "medium",
   "suggested_enhancements": [],
   "table": "customers"
 }
