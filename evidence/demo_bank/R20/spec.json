@@ -5,7 +5,7 @@
   "description": "Customer email addresses must be in a valid format.",
   "dimension": "pattern",
   "filter": [],
-  "owner": "Customer Data Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "named_pattern": "email"
   },
