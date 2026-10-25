@@ -4,32 +4,27 @@
   "examples": [
     {
       "amount": "9999999.0",
-      "txn_id": "T100004594",
-      "txn_type": "DEBIT"
+      "txn_id": "T100004594"
     },
     {
       "amount": "5000001.0",
-      "txn_id": "T100003325",
-      "txn_type": "DEBIT"
+      "txn_id": "T100003325"
     },
     {
       "amount": "-1.0",
-      "txn_id": "T100000063",
-      "txn_type": "CREDIT"
+      "txn_id": "T100000063"
+    },
+    {
+      "amount": "0.0",
+      "txn_id": "T100002072"
     },
     {
       "amount": "12000000.0",
-      "txn_id": "T100003833",
-      "txn_type": "CREDIT"
-    },
-    {
-      "amount": "7500000.0",
-      "txn_id": "T100003872",
-      "txn_type": "CREDIT"
+      "txn_id": "T100003833"
     }
   ],
   "excluded_by_filter": 0,
-  "failing": 11,
+  "failing": 14,
   "masking_mode": "none",
   "rule_id": "R05"
 }

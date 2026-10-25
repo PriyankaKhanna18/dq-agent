@@ -4,27 +4,18 @@
   ],
   "description": "Transaction amounts must be greater than zero and not exceed 5,000,000.",
   "dimension": "range",
-  "filter": [
-    {
-      "column": "txn_type",
-      "op": "in",
-      "value": [
-        "CREDIT",
-        "DEBIT"
-      ]
-    }
-  ],
-  "owner": "Transaction Data Team",
+  "filter": [],
+  "owner": "Financial Crime Compliance",
   "parameters": {
     "max": 5000000,
-    "min": 0
+    "min": 0.01
   },
   "profile_refs": [
     "transactions.amount.min",
     "transactions.amount.max"
   ],
   "rule_id": "R05",
-  "severity": "critical",
+  "severity": "medium",
   "suggested_enhancements": [],
   "table": "transactions"
 }
