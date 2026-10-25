@@ -1,9 +1,9 @@
 {
   "dimension": "pattern",
-  "evaluated": 1005,
-  "excluded_by_filter": 0,
+  "evaluated": 1001,
+  "excluded_by_filter": 4,
   "failing": 9,
   "rule_id": "R19",
-  "score": 0.991045,
+  "score": 0.991009,
   "table": "customers"
 }

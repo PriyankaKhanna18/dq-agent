@@ -4,10 +4,16 @@
   ],
   "description": "National ID must follow the format 784-YYYY-NNNNNNN-C.",
   "dimension": "pattern",
-  "filter": [],
-  "owner": "Customer Data Team",
+  "filter": [
+    {
+      "column": "national_id",
+      "op": "is_not_null",
+      "value": null
+    }
+  ],
+  "owner": "Customer Data Steward",
   "parameters": {
-    "regex": "^784-\\d{4}-\\d{7}-\\d$"
+    "regex": "^784-\\d{4}-\\d{7}-[0-9]$"
   },
   "profile_refs": [
     "customers.national_id.pattern_signatures"

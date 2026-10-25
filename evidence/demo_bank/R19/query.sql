@@ -4,6 +4,7 @@ WITH source AS (
 ),
 filtered AS (
   SELECT * FROM source
+  WHERE `national_id` IS NOT NULL
 ),
 flagged AS (
   SELECT filtered.*, (`national_id` IS NOT NULL AND NOT REGEXP_CONTAINS(`national_id`, @p_regex)) AS dq_failed
