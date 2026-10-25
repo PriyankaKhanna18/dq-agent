@@ -5,7 +5,7 @@
   "description": "Every transaction must have an amount.",
   "dimension": "no_data",
   "filter": [],
-  "owner": "Transaction Data Team",
+  "owner": "Financial Crime Compliance",
   "parameters": {
     "treat_blank_as_null": false
   },
