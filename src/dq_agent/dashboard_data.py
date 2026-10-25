@@ -103,6 +103,23 @@ def run_trend(results: pd.DataFrame) -> pd.DataFrame:
     return g.reset_index().sort_values("executed_at").reset_index(drop=True)
 
 
+def group_trend(results: pd.DataFrame, by: str) -> pd.DataFrame:
+    """Mean rule score per run and per group (dimension_label, table_name or rule_id), in run order.
+    `run` is a readable label ordered by when the run executed, so a single run still plots."""
+    cols = ["run_id", "run", "run_order", by, "mean_score", "rules", "failing_rows"]
+    if results.empty:
+        return pd.DataFrame(columns=cols)
+    df = results.copy()
+    df["dimension_label"] = df["dimension"].map(lambda d: DIMENSION_LABEL.get(d, d))
+    at = df.groupby("run_id")["executed_at"].max().sort_values()
+    order = {rid: i for i, rid in enumerate(at.index)}
+    g = df.groupby(["run_id", by]).agg(mean_score=("score", "mean"), rules=("rule_id", "nunique"),
+                                       failing_rows=("failing", "sum")).reset_index()
+    g["run_order"] = g["run_id"].map(order)
+    g["run"] = g["run_id"].map(lambda r: f"{pd.Timestamp(at[r]):%d %b %H:%M} · {r[:6]}")
+    return g[cols].sort_values(["run_order", by]).reset_index(drop=True)
+
+
 def group_scores(view: pd.DataFrame, by: str) -> pd.DataFrame:
     """Mean rule score, rule count, failing rows and rules below the healthy band per group."""
     if view.empty:

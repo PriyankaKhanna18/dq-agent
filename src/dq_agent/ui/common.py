@@ -14,6 +14,8 @@ CHECKPOINTS = ROOT / "runs" / "checkpoints.sqlite"
 # Status palette (fixed, never reused for series); always shown with an icon and a label.
 STATUS_COLOR = {"Healthy": "#0ca30c", "Watch": "#fab219", "Failing": "#d03b3b"}
 SERIES_1 = "#2a78d6"
+# Categorical slots in fixed order (never cycled); a chart shows at most eight series.
+SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
 
 
 @st.cache_resource

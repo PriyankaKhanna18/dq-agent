@@ -8,7 +8,7 @@ import streamlit as st
 
 from dq_agent import dashboard_data as dd
 from dq_agent.settings import Env
-from dq_agent.ui.common import SERIES_1, STATUS_COLOR, evidence, pct, results
+from dq_agent.ui.common import SERIES, SERIES_1, STATUS_COLOR, evidence, pct, results
 
 env = Env()
 
@@ -131,6 +131,35 @@ else:
         tooltip=[alt.Tooltip("run_id:N", title="Run"), alt.Tooltip("executed_at:T", title="Ran at", format="%d %b %H:%M"),
                  alt.Tooltip("mean_score:Q", title="Score", format=".2%"), alt.Tooltip("rules:Q", title="Rules")])
     st.altair_chart(line.properties(height=220), use_container_width=True)
+
+st.subheader("Score trend across runs")
+GROUPS = {"Dimension": "dimension_label", "Table": "table_name", "Rule": "rule_id"}
+by_label = st.segmented_control("Break down by", list(GROUPS), default="Dimension", key="trend_by") or "Dimension"
+by = GROUPS[by_label]
+gt = dd.group_trend(res[res["rule_id"].isin(v["rule_id"])], by)
+if by == "rule_id":
+    # One line per rule would exceed the eight categorical hues; show the chosen rules (lowest scores first).
+    worst = v.sort_values("score")["rule_id"].tolist()
+    picked = st.multiselect("Rules to show (up to 8)", worst, default=worst[:5], max_selections=8, key="trend_rules")
+    gt = gt[gt["rule_id"].isin(picked)]
+groups = sorted(gt[by].unique().tolist())[: len(SERIES)]
+gt = gt[gt[by].isin(groups)]
+n_runs = gt["run_id"].nunique()
+if gt.empty:
+    st.caption("Nothing to show for this selection.")
+else:
+    if n_runs < 2:
+        st.caption("Only one run so far, so each line is a single point. Lines appear once the rules run again.")
+    run_sort = gt.drop_duplicates("run").sort_values("run_order")["run"].tolist()
+    trend_chart = alt.Chart(gt).mark_line(point=alt.OverlayMarkDef(size=64), strokeWidth=2).encode(
+        x=alt.X("run:O", title="Run", sort=run_sort, axis=alt.Axis(labelAngle=0)),
+        y=alt.Y("mean_score:Q", title="Score", axis=alt.Axis(format="%"), scale=alt.Scale(zero=False)),
+        color=alt.Color(f"{by}:N", title=by_label, scale=alt.Scale(domain=groups, range=SERIES[: len(groups)]),
+                        legend=alt.Legend(orient="bottom")),
+        tooltip=[alt.Tooltip(f"{by}:N", title=by_label), alt.Tooltip("run:N", title="Run"),
+                 alt.Tooltip("mean_score:Q", title="Score", format=".2%"),
+                 alt.Tooltip("rules:Q", title="Rules"), alt.Tooltip("failing_rows:Q", title="Failing rows", format=",")])
+    st.altair_chart(trend_chart.properties(height=280), use_container_width=True)
 
 # All rules, with drill-down
 st.subheader("Rules")

@@ -68,3 +68,11 @@ def test_all_rules_lists_every_input_rule_in_order(tmp_path):
     # without any BigQuery results the approved rules still show, unscored
     no_res = dd.all_rules(pd.DataFrame(columns=dd.RESULT_COLUMNS), ev, repo=tmp_path).set_index("rule_id")
     assert no_res.index.tolist() == ["R01", "R14"] and no_res.loc["R01", "dimension_label"] == "Completeness"
+
+
+def test_group_trend_per_dimension_in_run_order():
+    gt = dd.group_trend(_results(), "dimension_label")
+    assert gt["run_order"].is_monotonic_increasing
+    assert gt["run_id"].drop_duplicates().tolist() == ["a", "b"]
+    assert set(gt.columns) >= {"run", "dimension_label", "mean_score"}
+    assert dd.group_trend(_results().iloc[0:0], "rule_id").empty
