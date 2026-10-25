@@ -5,7 +5,7 @@
   "description": "KYC review date must be a valid date.",
   "dimension": "data_type",
   "filter": [],
-  "owner": "Compliance Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "expected_type": "DATE"
   },
