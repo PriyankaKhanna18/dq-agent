@@ -6,6 +6,7 @@ The earlier macOS 'say' clips are kept in demo/out/audio_macos/.
 
   .venv/bin/python demo/voice.py              # all scenes
   .venv/bin/python demo/voice.py s01_title    # just these scenes
+  .venv/bin/python demo/voice.py --script demo/script_short.json   # another cut (audio_<name>/)
 """
 import hashlib
 import json
@@ -29,14 +30,15 @@ def api_key() -> str:
     sys.exit("ELEVENLABS_API_KEY is not set in .env")
 
 
-def main(only: list[str]):
-    script = json.loads((ROOT / "demo" / "script.json").read_text())
+def main(only: list[str], script_path: Path):
+    script = json.loads(script_path.read_text())
     tts = script["elevenlabs"]
     scenes = script["scenes"]
     key = api_key()
-    audio, cache, backup = OUT / "audio", OUT / "tts_cache", OUT / "audio_macos"
+    name = script.get("name")
+    audio, cache, backup = OUT / (f"audio_{name}" if name else "audio"), OUT / "tts_cache", OUT / "audio_macos"
     cache.mkdir(parents=True, exist_ok=True)
-    if audio.exists() and not backup.exists():
+    if not name and audio.exists() and not backup.exists():
         shutil.copytree(audio, backup)
     audio.mkdir(exist_ok=True)
 
@@ -69,9 +71,15 @@ def main(only: list[str]):
             spent += len(sc["text"])
         subprocess.run([FF, "-y", "-loglevel", "error", "-i", str(mp3), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2",
                         str(audio / f"{sc['id']}.wav")], check=True)
-        print(f"{sc['id']}: {'generated' if fresh else 'cached'} -> audio/{sc['id']}.wav")
+        print(f"{sc['id']}: {'generated' if fresh else 'cached'} -> {audio.name}/{sc['id']}.wav")
     print(f"characters spent this run: {spent}")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    args = sys.argv[1:]
+    path = ROOT / "demo" / "script.json"
+    if "--script" in args:
+        i = args.index("--script")
+        path = Path(args[i + 1]).resolve()
+        del args[i:i + 2]
+    main(args, path)

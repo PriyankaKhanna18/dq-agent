@@ -2,9 +2,13 @@
 then concatenated into demo/out/dq_agent_demo.mp4 with a matching .srt subtitle file.
 
 Inputs (all under demo/out/): audio/<scene>.wav, slides/<scene>.png, frames_*/frames.txt + marks.json.
+A script with a "name" (e.g. demo/script_short.json) reads audio_<name>/ and writes dq_agent_demo_<name>.mp4.
+
+  tools/venv/bin/python demo/build.py [demo/script_short.json]
 """
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,17 +60,19 @@ def fit(T: float, pieces) -> str:
     return (cut + f"setpts=PTS/{speed:.4f},fps={FPS},tpad=stop_mode=clone:stop_duration={T:.3f},trim=0:{T:.3f}")
 
 
-def main():
-    script = json.loads((ROOT / "demo" / "script.json").read_text())
+def main(script_path: Path):
+    script = json.loads(script_path.read_text())
+    suffix = f"_{script['name']}" if script.get("name") else ""
+    audio, clips_dir = OUT / f"audio{suffix}", OUT / f"clips{suffix}"
     recs = recordings()
     clips, srt, t = [], [], 0.0
-    (OUT / "clips").mkdir(exist_ok=True)
+    clips_dir.mkdir(exist_ok=True)
     for n, sc in enumerate(script["scenes"], 1):
-        sid, wav = sc["id"], OUT / "audio" / f"{sc['id']}.wav"
+        sid, wav = sc["id"], audio / f"{sc['id']}.wav"
         T = LEAD + wav_seconds(wav) + TAIL
         fade = f"fade=t=in:st=0:d=0.3,fade=t=out:st={T - 0.3:.3f}:d=0.3"
         af = f"[1:a]adelay={int(LEAD * 1000)}|{int(LEAD * 1000)},apad,atrim=0:{T:.3f}[a]"
-        clip = OUT / "clips" / f"{n:02d}_{sid}.mp4"
+        clip = clips_dir / f"{n:02d}_{sid}.mp4"
         if sc["kind"] == "slide":
             frames = int(T * FPS)
             vf = (f"scale=2112:1188,zoompan=z='1+0.04*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
@@ -84,18 +90,18 @@ def main():
         t += T
         print(f"{clip.name}: {T:.1f}s")
 
-    (OUT / "clips" / "list.txt").write_text("".join(f"file '{c.name}'\n" for c in clips))
-    final = OUT / "dq_agent_demo.mp4"
-    ff("-f", "concat", "-safe", "0", "-i", str(OUT / "clips" / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(final))
+    (clips_dir / "list.txt").write_text("".join(f"file '{c.name}'\n" for c in clips))
+    final = OUT / f"dq_agent_demo{suffix}.mp4"
+    ff("-f", "concat", "-safe", "0", "-i", str(clips_dir / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(final))
 
     def ts(x):
         h, r = divmod(x, 3600)
         m, s = divmod(r, 60)
         return f"{int(h):02d}:{int(m):02d}:{int(s):02d},{int((s % 1) * 1000):03d}"
-    (OUT / "dq_agent_demo.srt").write_text("".join(
+    (OUT / f"dq_agent_demo{suffix}.srt").write_text("".join(
         f"{i}\n{ts(a)} --> {ts(b)}\n{txt.replace('D Q', 'DQ').replace('U A E', 'UAE')}\n\n" for i, (a, b, txt) in enumerate(srt, 1)))
     print(f"wrote {final} ({t / 60:.1f} min)")
 
 
 if __name__ == "__main__":
-    main()
+    main(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "demo" / "script.json")
