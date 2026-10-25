@@ -12,3 +12,5 @@ evals/results/raw/
 *.egg-info/
 .DS_Store
 .claude/
+tools/
+demo/out/
