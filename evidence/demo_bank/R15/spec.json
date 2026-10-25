@@ -11,14 +11,14 @@
       "value": null
     }
   ],
-  "owner": "Transaction Data Team",
+  "owner": "Financial Crime Compliance",
   "parameters": {
     "reference_column": "country_code",
     "reference_table": "ref_countries"
   },
   "profile_refs": [
-    "transactions.counterparty_country.top_values",
-    "ref_countries.country_code.top_values"
+    "transactions.counterparty_country.distinct_count",
+    "ref_countries.country_code.distinct_count"
   ],
   "rule_id": "R15",
   "severity": "medium",
