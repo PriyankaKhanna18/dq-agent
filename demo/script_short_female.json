@@ -1,0 +1,72 @@
+{
+  "name": "short_female",
+  "elevenlabs": {
+    "voice_id": "EXAVITQu4vr4xnSDxMaL",
+    "voice_name": "Sarah - Mature, Reassuring, Confident",
+    "model_id": "eleven_multilingual_v2",
+    "voice_settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.0,
+      "use_speaker_boost": true,
+      "speed": 1.0
+    }
+  },
+  "scenes": [
+    {
+      "id": "s01_title",
+      "kind": "slide",
+      "text": "This is the D Q Rule Agent. It turns data quality rules, written in plain English, into approved, running checks on Google BigQuery. A person reviews. Agents do the rest."
+    },
+    {
+      "id": "s02_problem",
+      "kind": "slide",
+      "text": "Today, tools like Informatica depend on a manual chain. An analyst writes the rule, a specialist consultant builds, tests and deploys it, and someone has to keep maintaining it."
+    },
+    {
+      "id": "s03_cost",
+      "kind": "slide",
+      "text": "That creates three costs. Consultants, with hours or days of specialist time per rule. Maintenance, because rules break as schemas and owners change, while licences renew every year. And quality decay."
+    },
+    {
+      "id": "s04_decay",
+      "kind": "slide",
+      "text": "When people maintain rules by hand, checks fall behind the data, and quality scores drift down between clean-up projects. Here, agents re-run every check and flag drift continuously, so scores stay up. The chart is illustrative."
+    },
+    {
+      "id": "s05_arch",
+      "kind": "slide",
+      "text": "Technically, the idea is simple. The language model only interprets. It drafts a typed specification for each rule, guided by client memory. Code then validates it against a profile of the data, and compiles the SQL from fixed templates. The model never writes SQL that runs."
+    },
+    {
+      "id": "s08_review",
+      "kind": "app",
+      "text": "So the human role shrinks to review. As a techno-functional reviewer, I see each rule in plain English, its owner and severity, and a live BigQuery preview: records evaluated, records failing, and real failing examples. I can edit, or reject with a comment, and the agent redrafts."
+    },
+    {
+      "id": "s09_approve",
+      "kind": "app",
+      "text": "When the drafts are right, I approve. That one click is the entire human effort. BigQuery runs the checks, scores are stored, and the evidence for every rule is committed to Git."
+    },
+    {
+      "id": "s12_bq_results",
+      "kind": "bq",
+      "text": "Results land in BigQuery itself. One table holds the score of every rule on every run. Another keeps every failing record, with its key and its failing value."
+    },
+    {
+      "id": "s13_bq_join",
+      "kind": "bq",
+      "text": "Because they sit next to the source data, exceptions join straight back to the original tables. It is a native connection. BigQuery's own engine does the work, and no data is copied out."
+    },
+    {
+      "id": "s14_dashboard",
+      "kind": "app",
+      "text": "The dashboard tracks scores by dimension, table and owner over time. Re-running approved rules needs no language model, so ongoing monitoring costs almost nothing."
+    },
+    {
+      "id": "s15_close",
+      "kind": "slide",
+      "text": "We tested it on twenty five rules. Drafting took about ninety seconds. The compiled checks reproduced the expected results exactly, and client memory cut reviewer corrections from nearly one per rule to about one in eight. Less consultant time, less maintenance, and scores that stay up. That is the D Q Rule Agent."
+    }
+  ]
+}
