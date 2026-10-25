@@ -46,7 +46,7 @@ def services(fake, executed, committed):
                       excluded_by_filter=0, score=0.9)
 
     return orch.Services(check_access=lambda env: None, profile=lambda env, t: local_profile(), draft=fake,
-                         preview=preview, execute=execute, store_results=lambda *a, **k: None,
+                         preview=preview, execute=execute, store_results=lambda *a, **k: None, store_exceptions=lambda *a, **k: None,
                          commit_evidence=lambda *a, **k: committed.append(a[1]) or "sha",
                          models={"drafter_model": "fake"})
 

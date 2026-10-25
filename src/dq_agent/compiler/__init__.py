@@ -102,10 +102,15 @@ def _render(spec: Spec, column_types: ColumnTypes, mode: str, dialect=None) -> s
     elif d is Dimension.data_type:
         ctx["expected_type"] = q.type_name(p["expected_type"])
 
-    if mode == "examples":
+    if mode in ("examples", "exceptions"):
         first = next(iter(types))
         cols = [first] + [c for c in dict.fromkeys(spec.columns + [f.column for f in spec.filter]) if c != first]
         ctx["example_cols"] = ", ".join(q.ident(c) for c in cols)
+    if mode == "exceptions":
+        # names are rendered as string literals only after q.ident has validated them as plain identifiers
+        q.ident(spec.table)
+        ctx.update(table_name=spec.table, key_name=first, col_name=col_name,
+                   key_str=q.as_string(q.ident(first), types[first]))
     return _env.get_template(f"{d.value}.sql.j2").render(**ctx).strip() + "\n"
 
 
@@ -117,3 +122,12 @@ def compile(spec: Spec, column_types: ColumnTypes) -> str:  # noqa: A001 - name 
 def compile_examples(spec: Spec, column_types: ColumnTypes) -> str:
     """Up to 5 failing rows (the key column plus the rule's columns), read only through the masked path."""
     return _render(spec, column_types, "examples")
+
+
+def compile_exceptions(spec: Spec, column_types: ColumnTypes) -> str:
+    """Every failing row as one exceptions record (key, failing value, the rule's columns as JSON).
+
+    Run-level values are bound as parameters: @dq_run_id, @dq_client_id, @dq_rule_id, @dq_executed_at.
+    The executor appends the result to dq_results.rule_exceptions inside BigQuery; rows never reach Python.
+    """
+    return _render(spec, column_types, "exceptions")

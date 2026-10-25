@@ -44,3 +44,18 @@ Edit, reject or an accepted suggestion at approval sends that rule back to `draf
 Designed, not exercised. `MASKING_MODE=none` reads `dq_raw` only because it is labelled `synthetic=true`; the label is
 checked before every profile or preview query. `views` and `policy_tags` raise `NotImplementedError`. The acceptance
 test "the LLM only ever sees masked data" is **not run**; `versions.json` in each evidence folder records this.
+
+## Exceptions table
+
+Every run appends each failing record to `dq_results.rule_exceptions` (one row per failing record per rule per run:
+`run_id`, `client_id`, `rule_id`, `dimension`, `table_name`, `key_column`, `record_key`, `failing_column`,
+`failing_value`, `record` as JSON, `executed_at`). The rows are written by a query job inside BigQuery from SQL the
+template compiler produces (`compiler.compile_exceptions`), so they never pass through Python, the LLM or Git. The
+table is partitioned by day on `executed_at` with a 90-day partition expiry (`EXCEPTIONS_RETENTION_DAYS` in
+`executor.py`) and clustered by `rule_id`.
+
+```sql
+SELECT record_key, failing_value, record
+FROM `dq_results.rule_exceptions`
+WHERE rule_id = 'R03' AND run_id = '8027de7ac4e6'
+```

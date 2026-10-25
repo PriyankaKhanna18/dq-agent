@@ -18,6 +18,21 @@ SELECT {{ example_cols }}
 FROM flagged
 WHERE dq_failed
 LIMIT 5
+{%- elif mode == "exceptions" %}
+SELECT
+  @dq_run_id AS run_id,
+  @dq_client_id AS client_id,
+  @dq_rule_id AS rule_id,
+  '{{ spec.dimension.value }}' AS dimension,
+  '{{ table_name }}' AS table_name,
+  '{{ key_name }}' AS key_column,
+  {{ key_str }} AS record_key,
+  '{{ col_name }}' AS failing_column,
+  {{ col_str }} AS failing_value,
+  TO_JSON_STRING(STRUCT({{ example_cols }})) AS record,
+  TIMESTAMP(@dq_executed_at) AS executed_at
+FROM flagged
+WHERE dq_failed
 {%- else %}
 SELECT
   COUNT(*) AS evaluated,

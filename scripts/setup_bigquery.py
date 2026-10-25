@@ -1,7 +1,7 @@
 """One-time BigQuery setup, approved by the user on 2026-10-23:
   1. confirm dq_raw row counts (stop if they differ),
   2. label dq_raw with synthetic=true,
-  3. create the dq_results dataset and its rule_results table.
+  3. create the dq_results dataset with its rule_results and rule_exceptions tables.
 Uses Application Default Credentials; the signed-in user must be allowed to update dataset
 metadata and create datasets.
 """
@@ -32,7 +32,7 @@ def main() -> None:
     else:
         print("dq_raw already labelled synthetic=true")
     ensure_results_dataset(env, c)
-    print(f"dataset {env.results_dataset} and table rule_results ready")
+    print(f"dataset {env.results_dataset} and tables rule_results, rule_exceptions ready")
 
 
 if __name__ == "__main__":

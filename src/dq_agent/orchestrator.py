@@ -11,6 +11,8 @@ values so the SQLite checkpointer can persist the approval pause across Streamli
 """
 from __future__ import annotations
 
+import datetime as dt
+
 import operator
 import uuid
 from dataclasses import dataclass, field
@@ -74,6 +76,7 @@ class Services:
     preview: Callable[..., preview_mod.Preview] = preview_mod.preview
     execute: Callable[..., executor.Result] = executor.execute
     store_results: Callable[..., None] = executor.store_results
+    store_exceptions: Callable[..., None] = executor.store_exceptions
     commit_evidence: Callable[..., str] = evidence.commit_evidence
     models: dict = field(default_factory=load_models)
     repo: Path = ROOT
@@ -219,15 +222,20 @@ def build_graph(svc: Services | None = None, checkpointer=None):
     def n_execute(state: State) -> dict:
         approved = sorted(rid for rid, d in state.get("decision", {}).items() if d.get("decision") == "approve")
         versions_doc = evidence.versions(svc.models, state["flags"], svc.env.masking_mode)
+        types = Profile(**state["profile"]).column_types()
+        executed_at = dt.datetime.now(dt.timezone.utc).isoformat()
         results = []
         for rid in approved:
             spec = Spec(**state["specs"][rid])
             r = svc.execute(svc.env, spec, state["sql"][rid])
             results.append(r)
+            if r.failing:
+                svc.store_exceptions(svc.env, state["run_id"], state["client_id"], spec,
+                                     compiler.compile_exceptions(spec, types), executed_at)
             svc.commit_evidence(state["client_id"], rid, spec=state["specs"][rid], sql=state["sql"][rid],
                                 preview=state["preview"][rid], decision=state["decision"][rid],
                                 versions_doc=versions_doc, result=r.model_dump(), repo=svc.repo)
-        svc.store_results(svc.env, state["run_id"], state["client_id"], results)
+        svc.store_results(svc.env, state["run_id"], state["client_id"], results, executed_at=executed_at)
         return {"results": {r.rule_id: r.model_dump() for r in results},
                 "scores": executor.scorecard(results), "usage": _usage(), "status": "done",
                 "report": f"Executed {len(results)} approved rules; {len(state.get('unfit', {}))} rules marked unfit "

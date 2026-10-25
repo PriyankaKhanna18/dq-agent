@@ -107,3 +107,16 @@ def test_evidence_committed(tmp_path):
         assert f"evidence/demo_bank/R01/{f}" in files
     v = json.loads((tmp_path / "evidence/demo_bank/R01/versions.json").read_text())
     assert "not exercised" in v["masking_note"]
+
+
+@pytest.mark.parametrize("spec", golden_specs(), ids=lambda s: s.rule_id)
+def test_exceptions_sql_deterministic_and_parameterised(spec):
+    sql = compiler.compile_exceptions(spec, COLUMN_TYPES)
+    assert sql == compiler.compile_exceptions(spec, COLUMN_TYPES)
+    for name in ("@dq_run_id", "@dq_client_id", "@dq_rule_id", "@dq_executed_at"):
+        assert name in sql
+    assert "WHERE dq_failed" in sql and "LIMIT" not in sql
+    for v in compiler.params(spec).values():  # spec values are bound, never written into the SQL
+        for item in (v if isinstance(v, list) else [v]):
+            if len(item) > 3:
+                assert f"'{item}'" not in sql
