@@ -5,7 +5,7 @@
   "description": "Customer date of birth must be a valid date.",
   "dimension": "data_type",
   "filter": [],
-  "owner": "Customer Data Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "expected_type": "DATE"
   },
