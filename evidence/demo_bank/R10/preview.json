@@ -1,6 +1,6 @@
 {
   "dataset": "dq_raw",
-  "evaluated": 1005,
+  "evaluated": 1001,
   "examples": [
     {
       "customer_id": "C000439",
@@ -23,7 +23,7 @@
       "national_id": "784-1971-3776077-0"
     }
   ],
-  "excluded_by_filter": 0,
+  "excluded_by_filter": 4,
   "failing": 11,
   "masking_mode": "none",
   "rule_id": "R10"

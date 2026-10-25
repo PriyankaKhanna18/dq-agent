@@ -4,8 +4,14 @@
   ],
   "description": "No two customers may share the same national ID.",
   "dimension": "duplicate",
-  "filter": [],
-  "owner": "Customer Data Team",
+  "filter": [
+    {
+      "column": "national_id",
+      "op": "is_not_null",
+      "value": null
+    }
+  ],
+  "owner": "Customer Data Steward",
   "parameters": {
     "key_columns": [
       "national_id"
@@ -15,7 +21,7 @@
     "customers.national_id.distinct_count"
   ],
   "rule_id": "R10",
-  "severity": "critical",
+  "severity": "high",
   "suggested_enhancements": [],
   "table": "customers"
 }
