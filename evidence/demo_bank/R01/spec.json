@@ -5,7 +5,7 @@
   "description": "Every customer must have an English full name recorded.",
   "dimension": "no_data",
   "filter": [],
-  "owner": "Data Quality Team",
+  "owner": "Customer Data Steward",
   "parameters": {
     "treat_blank_as_null": true
   },
@@ -14,13 +14,7 @@
     "customers.full_name_en.blank_count"
   ],
   "rule_id": "R01",
-  "severity": "medium",
-  "suggested_enhancements": [
-    {
-      "kind": "add_filter",
-      "profile_ref": "customers.nationality_code.top_values",
-      "text": "Consider adding a filter to exclude customers with a specific nationality or residence country from this rule."
-    }
-  ],
+  "severity": "high",
+  "suggested_enhancements": [],
   "table": "customers"
 }
